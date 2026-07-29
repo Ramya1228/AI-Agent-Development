@@ -61,6 +61,7 @@
 # print(metadata)
 
 from agents.automation.api_explorer import APIExplorerAgent
+from builders.metadata_builder import MetadataBuilder
 
 agent = APIExplorerAgent()
 builder = MetadataBuilder()
