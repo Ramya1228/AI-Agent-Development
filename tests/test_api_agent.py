@@ -1,79 +1,37 @@
-# from utils.repository_scanner import RepositoryScanner
+"""
+Run the API Explorer agent against a GitHub repo or local path.
 
-# scanner = RepositoryScanner()
+Usage:
+    python -m tests.test_api_agent
+    python -m tests.test_api_agent https://github.com/owner/repo.git
+    python -m tests.test_api_agent temp/demo_repo
+"""
 
-# repo = scanner.scan("demo_repo")
-
-# print(repo)
-# from builders.metadata_builder import MetadataBuilder
-# from parsers.openapi_parser import OpenAPIParser
-
-# parser = OpenAPIParser()
-
-# apis = parser.parse("")
-
-# print("\nDiscovered APIs\n")
-
-# for api in apis:
-#     print("--------------------------------")
-#     print("Method :", api.method)
-#     print("Path   :", api.path)
-#     print("Summary:", api.summary)
-#     print("Status :", api.status_codes)
-#     print("Tags   :", api.tags)
-
-#     if api.parameters:
-#         print("Parameters:")
-#         for p in api.parameters:
-#             print(
-#                 f"  {p.name} ({p.location}) -> {p.data_type}"
-#             )
-# from parsers.openapi_parser import OpenAPIParser
-# from builders.metadata_builder import MetadataBuilder
-
-# parser = OpenAPIParser()
-
-# apis = parser.parse("demo_repo/openapi.json")
-
-# builder = MetadataBuilder()
-
-# metadata = builder.build(
-#     repository_name="demo_repo",
-#     framework="OpenAPI",
-#     endpoints=apis,
-# )
-
-# builder.save(
-#     metadata,
-#     "output/api_metadata.json"
-# )
-
-# print(metadata)
-
-# from agents.automation.api_explorer import APIExplorerAgent
-
-# agent = APIExplorerAgent()
-
-# metadata = agent.discover("https://github.com/Licenses-QualiZeal/playwright-mcp-agent.git")
-
-# print("\nGenerated Metadata\n")
-
-# print(metadata)
+import sys
 
 from agents.automation.api_explorer import APIExplorerAgent
-from builders.metadata_builder import MetadataBuilder
 
-agent = APIExplorerAgent()
-builder = MetadataBuilder()
 
-metadata = agent.discover(
-
+# Default GitHub repo. Override with a CLI arg, e.g.:
+#   python -m tests.test_api_agent temp/demo_repo
+DEFAULT_TARGET = (
     "https://github.com/Licenses-QualiZeal/playwright-mcp-agent.git"
-
-)
-builder.save(
-    metadata,
-    "output/api_metadata.json"
 )
 
-print(metadata)
+
+def main(target: str | None = None):
+    repo = target or (sys.argv[1] if len(sys.argv) > 1 else DEFAULT_TARGET)
+
+    agent = APIExplorerAgent(output_path="output/api_metadata.json")
+    metadata = agent.discover(repo)
+
+    print("\nGenerated Metadata (preview)")
+    print(f"  endpoints : {metadata.get('total_endpoints', 0)}")
+    print(f"  auth      : {metadata.get('authentication', [])}")
+    print(f"  status    : {metadata.get('status', 'ok')}")
+
+    return metadata
+
+
+if __name__ == "__main__":
+    main()

@@ -3,95 +3,67 @@ from pathlib import Path
 
 
 class MetadataBuilder:
+    """Build reusable API metadata JSON for automation agents."""
 
     def build(
-    self,
-    repository_name,
-    framework,
-    specification,
-    endpoints,
-):
+        self,
+        repository_name,
+        framework,
+        specification,
+        endpoints,
+        source=None,
+        openapi_file=None,
+    ):
+        auth_methods = sorted(
+            {
+                endpoint.authentication
+                for endpoint in endpoints
+                if endpoint.authentication
+            }
+        )
 
         metadata = {
-
-    "repository": repository_name,
-
-    "framework": framework,
-
-    "specification": specification,
-
-    "total_endpoints": len(endpoints),
-
-    "authentication": list(
-        set(
-            endpoint.authentication
-            for endpoint in endpoints
-        )
-    ),
-
-    "endpoints": []
-}
-
-        auth_methods = set()
+            "repository": repository_name,
+            "source": source,
+            "framework": framework,
+            "specification": specification,
+            "openapi_file": openapi_file,
+            "total_endpoints": len(endpoints),
+            "authentication": auth_methods,
+            "endpoints": [],
+        }
 
         for endpoint in endpoints:
-
-            auth_methods.add(endpoint.authentication)
-
             endpoint_json = {
-
-    "method": endpoint.method,
-
-    "path": endpoint.path,
-
-    "summary": endpoint.summary,
-
-    "description": endpoint.description,
-
-    "authentication": endpoint.authentication,
-
-    "parameters": [],
-
-    "request_body": endpoint.request_body,
-
-    "response_body": endpoint.response_body,
-
-    "status_codes": endpoint.status_codes,
-
-    "tags": endpoint.tags,
-}
-
-            for p in endpoint.parameters:
-
-                endpoint_json["parameters"].append({
-                    "name": p.name,
-                    "location": p.location,
-                    "type": p.data_type,
-                    "required": p.required,
-                    "request_body": endpoint.request_body,
-                    "response_body": endpoint.response_body,
-                })
+                "method": endpoint.method,
+                "path": endpoint.path,
+                "summary": endpoint.summary,
+                "description": endpoint.description,
+                "authentication": endpoint.authentication,
+                "parameters": [
+                    {
+                        "name": p.name,
+                        "location": p.location,
+                        "type": p.data_type,
+                        "required": p.required,
+                    }
+                    for p in endpoint.parameters
+                ],
+                "request_body": endpoint.request_body,
+                "response_body": endpoint.response_body,
+                "status_codes": endpoint.status_codes,
+                "tags": endpoint.tags,
+            }
 
             metadata["endpoints"].append(endpoint_json)
 
-        metadata["authentication"] = list(auth_methods)
-
         return metadata
 
-
     def save(self, metadata, output_file):
-
-        Path(output_file).parent.mkdir(
-            parents=True,
-            exist_ok=True
-        )
+        Path(output_file).parent.mkdir(parents=True, exist_ok=True)
 
         with open(output_file, "w", encoding="utf-8") as f:
-
-            json.dump(
-                metadata,
-                f,
-                indent=4
-            )
+            json.dump(metadata, f, indent=4)
 
         print(f"\nMetadata saved to {output_file}")
+        return output_file
