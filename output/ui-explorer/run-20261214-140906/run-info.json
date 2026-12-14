@@ -1,0 +1,67 @@
+{
+  "schema_version": "1",
+  "run_id": "run-20261214-140906",
+  "run_kind": "explore",
+  "replay_of": null,
+  "dry_run": false,
+  "input_mode": "chat",
+  "input_source": "chat",
+  "application_url": "https://www.saucedemo.com/",
+  "application_url_source": "user request (chat)",
+  "confirmed_by": "user",
+  "started_at": "2026-12-14T14:09:06.267Z",
+  "finished_at": "2026-12-14T14:11:38.206Z",
+  "total_ms": 151939,
+  "outcome": "passed",
+  "test_cases": [
+    {
+      "test_case_id": "TC003",
+      "test_case_path": null,
+      "outcome": "passed",
+      "failed_at_step": null,
+      "total_ms": 151939,
+      "steps_total": 10,
+      "steps_passed": 10,
+      "steps_skipped": 0,
+      "locator_file": "locators/TC003.json",
+      "repository_trace_file": "locators/TC003_locators.json"
+    }
+  ],
+  "user_choices": [],
+  "auth_redirect_domains": [],
+  "not_applied": ["capture_screenshots false (step screenshots are mandatory evidence; they are still taken)"],
+  "console_errors": 1,
+  "network_errors": [
+    {"test_case_id": "TC003", "method": "GET", "host": "www.saucedemo.com", "same_origin": true, "path": "/inventory.html", "status": 404}
+  ],
+  "reuse_summary": {"reused": 7, "rediscovered": 0, "fresh": 0},
+  "repository_summary": {"reused": 7, "re_extracted": 0, "new": 0, "hashes_adopted": 0, "signatures_stored": 0},
+  "possible_defects": [],
+  "blocking_failures": [],
+  "comparison": [],
+  "failed_attempts": [],
+  "screenshot_check": [
+    {"test_case_id": "TC003", "step_no": 4, "file": "screenshots/TC003/step-04-click-login.png", "exists": true, "skipped": false},
+    {"test_case_id": "TC003", "step_no": 5, "file": "screenshots/TC003/step-05-locate-bike-light.png", "exists": true, "skipped": false},
+    {"test_case_id": "TC003", "step_no": 6, "file": "screenshots/TC003/step-06-add-bike-light-to-cart.png", "exists": true, "skipped": false},
+    {"test_case_id": "TC003", "step_no": 7, "file": "screenshots/TC003/step-07-verify-cart-badge.png", "exists": true, "skipped": false},
+    {"test_case_id": "TC003", "step_no": 8, "file": "screenshots/TC003/step-08-click-cart-icon.png", "exists": true, "skipped": false},
+    {"test_case_id": "TC003", "step_no": 9, "file": "screenshots/TC003/step-09-verify-bike-light-in-cart.png", "exists": true, "skipped": false},
+    {"test_case_id": "TC003", "step_no": 10, "file": "screenshots/TC003/step-10-verify-quantity.png", "exists": true, "skipped": false}
+  ],
+  "files_written": [
+    "run-input.json",
+    "run-info.json",
+    "locators/TC003.json",
+    "locators/TC003_locators.json",
+    "screenshots/TC003/step-04-click-login.png",
+    "screenshots/TC003/step-05-locate-bike-light.png",
+    "screenshots/TC003/step-06-add-bike-light-to-cart.png",
+    "screenshots/TC003/step-07-verify-cart-badge.png",
+    "screenshots/TC003/step-08-click-cart-icon.png",
+    "screenshots/TC003/step-09-verify-bike-light-in-cart.png",
+    "screenshots/TC003/step-10-verify-quantity.png",
+    "exploration-report.md"
+  ],
+  "notes": "Saved browser session: the start URL went straight to the Products page, so the login page was never shown and nothing was typed (steps 1-3 recorded as passed under Core policy 7, saved session; step 4 checked from the Products page). The first inventory snapshot showed the Sauce Labs Bike Light already in the cart (badge 1, Remove button, dom_hash ef5792fa...bbdde6); after the page reloaded the cart was empty (dom_hash 965ba066...ad3795f) and step 6 added the item. Timing is null for steps 3-5 (no clock reading could be taken: the page reloaded and the hasher had to be reinstalled)."
+}
