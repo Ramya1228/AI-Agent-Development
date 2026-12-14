@@ -1,0 +1,36 @@
+{
+  "confirmed_by": "user",
+  "warnings": [
+    "Mode B chat input: test case TC001 supplied in conversation; Application URL given in the request and test case.",
+    "Username and password are typed by the person into the browser at the login step; none were supplied to the agent.",
+    "Defaults applied: read-only, environment staging, default forbidden actions, login wait 300 seconds."
+  ],
+  "input": {
+    "target": {"platform": "web", "start_url": "https://www.saucedemo.com/", "app_id": null, "environment": "staging"},
+    "goal": "Run test case TC001 - Valid Login",
+    "mode": "test_flow",
+    "flow_steps": [
+      "Open the application URL => Login page should appear",
+      "Enter username => Username should be entered",
+      "Enter the Password field value (typed by the person) => The Password field should be filled",
+      "Click Login button => User should successfully log in",
+      "Verify the Products heading => Products page should be displayed"
+    ],
+    "success_criteria": ["User successfully navigates to the Products page"],
+    "test_data": {},
+    "auth": {"required": true, "method": "form_login", "login_wait_seconds": 300, "test_user_role": null},
+    "scope": {"allowed_domains": [], "include_paths": [], "exclude_paths": [], "max_depth": 20, "max_steps": 100, "max_duration_minutes": 15, "max_locator_candidates": 3, "settle_timeout_seconds": 30},
+    "safety": {"read_only": true, "forbidden_actions": ["delete", "purchase", "payment", "send_email", "logout"], "require_confirmation_for": [], "unlocked_actions": [], "sensitive_test_data_keys": []},
+    "device": {"viewport_width": 1440, "viewport_height": 900, "device_name": null, "locale": "en-US", "color_scheme": "light"},
+    "output": {"capture_screenshots": true, "record_video": false, "capture_console_errors": true, "capture_network_errors": true, "report_format": "markdown"},
+    "notes": null,
+    "run_kind": "explore",
+    "test_case_paths": [],
+    "dry_run": false,
+    "data_needs": [
+      {"step": 2, "field": "Username", "value_source": "human", "test_data_key": null},
+      {"step": 3, "field": "Password", "value_source": "human", "test_data_key": null}
+    ],
+    "skipped_steps": []
+  }
+}

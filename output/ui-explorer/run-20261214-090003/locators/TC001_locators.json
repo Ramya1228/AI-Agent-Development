@@ -1,0 +1,53 @@
+{
+  "schema_version": "2",
+  "test_case_id": "TC001",
+  "steps": [
+    {
+      "record_seq": 1, "step_number": 1, "step_description": "Open the application URL",
+      "dom_hash": null, "ref_number": null, "locator_id": null, "locator": null, "source": null,
+      "validation_status": null, "step_result": "passed", "validation_reason": null, "step_result_reason": null
+    },
+    {
+      "record_seq": 2, "step_number": 2, "step_description": "Username textbox (login form, hover-checked)",
+      "dom_hash": "08b1cc9c3e69d5223e7a1baae514bd55503c10be1a79b0043b43b0c8d15b6a2e", "ref_number": "REF001", "locator_id": "LOC001",
+      "locator": "page.getByRole('textbox', { name: 'Username' })", "source": "login_form",
+      "validation_status": "unverified", "step_result": null,
+      "validation_reason": "login_form: hover-checked in an isolated tab, never typed into", "step_result_reason": null
+    },
+    {
+      "record_seq": 3, "step_number": 2, "step_description": "Password textbox (login form, hover-checked)",
+      "dom_hash": "08b1cc9c3e69d5223e7a1baae514bd55503c10be1a79b0043b43b0c8d15b6a2e", "ref_number": "REF001", "locator_id": "LOC002",
+      "locator": "page.getByRole('textbox', { name: 'Password' })", "source": "login_form",
+      "validation_status": "unverified", "step_result": null,
+      "validation_reason": "login_form: hover-checked in an isolated tab, never typed into", "step_result_reason": null
+    },
+    {
+      "record_seq": 4, "step_number": 2, "step_description": "Login button (login form, hover-checked)",
+      "dom_hash": "08b1cc9c3e69d5223e7a1baae514bd55503c10be1a79b0043b43b0c8d15b6a2e", "ref_number": "REF001", "locator_id": "LOC003",
+      "locator": "page.getByRole('button', { name: 'Login' })", "source": "login_form",
+      "validation_status": "unverified", "step_result": null,
+      "validation_reason": "login_form: hover-checked in an isolated tab, never typed into", "step_result_reason": null
+    },
+    {
+      "record_seq": 5, "step_number": 2, "step_description": "Enter username (typed by the person)",
+      "dom_hash": null, "ref_number": null, "locator_id": null, "locator": null, "source": null,
+      "validation_status": null, "step_result": "passed", "validation_reason": null, "step_result_reason": null
+    },
+    {
+      "record_seq": 6, "step_number": 3, "step_description": "Enter the Password field value (typed by the person)",
+      "dom_hash": null, "ref_number": null, "locator_id": null, "locator": null, "source": null,
+      "validation_status": null, "step_result": "passed", "validation_reason": null, "step_result_reason": null
+    },
+    {
+      "record_seq": 7, "step_number": 4, "step_description": "Click Login button (clicked by the person)",
+      "dom_hash": "965ba066c6c195e5016b808aaa368157a9b75007d4c0c3842c1f3cc62ad3795f", "ref_number": null, "locator_id": null, "locator": null, "source": null,
+      "validation_status": null, "step_result": "passed", "validation_reason": null, "step_result_reason": null
+    },
+    {
+      "record_seq": 8, "step_number": 5, "step_description": "Verify the Products heading",
+      "dom_hash": "965ba066c6c195e5016b808aaa368157a9b75007d4c0c3842c1f3cc62ad3795f", "ref_number": "REF002", "locator_id": "LOC004",
+      "locator": "page.locator('xpath=//span[@data-test=\"title\"]')", "source": "new_extraction",
+      "validation_status": "passed", "step_result": "passed", "validation_reason": null, "step_result_reason": null
+    }
+  ]
+}

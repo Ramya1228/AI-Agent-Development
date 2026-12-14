@@ -1,0 +1,197 @@
+{
+  "test_case_id": "TC001",
+  "test_case_path": null,
+  "application_url": "https://www.saucedemo.com/",
+  "run_id": "run-20261214-090003",
+  "explored_at": "2026-12-14T09:00:03.626Z",
+  "timing": {
+    "clock": "browser Date.now() via dom-hasher.js",
+    "started_at": "2026-12-14T09:01:09.918Z",
+    "finished_at": "2026-12-14T09:01:59.827Z",
+    "total_ms": null,
+    "steps": [
+      { "step_no": 1, "started_at": "2026-12-14T09:01:09.918Z", "finished_at": "2026-12-14T09:01:36.285Z", "duration_ms": 26367 },
+      { "step_no": 2, "started_at": null, "finished_at": null, "duration_ms": null },
+      { "step_no": 3, "started_at": null, "finished_at": null, "duration_ms": null },
+      { "step_no": 4, "started_at": "2026-12-14T09:01:36.285Z", "finished_at": "2026-12-14T09:01:59.172Z", "duration_ms": 22887 },
+      { "step_no": 5, "started_at": "2026-12-14T09:01:59.172Z", "finished_at": "2026-12-14T09:01:59.827Z", "duration_ms": 655 }
+    ]
+  },
+  "skipped_steps": [],
+  "steps": [
+    {
+      "seq": 1, "step_no": 1, "attempt": 1, "ts": "2026-12-14T09:01:09.918Z",
+      "tool": "browser_navigate", "action": "navigate",
+      "locator": null, "locator_source": "none", "locator_confidence": "unknown",
+      "validation_status": null, "validation_reason": null,
+      "step_result": "passed", "step_result_reason": null,
+      "element_description": null, "ref": null, "value": null, "value_masked": false,
+      "args": {
+        "step_text": "Open the application URL",
+        "expected_result": "Login page should appear",
+        "url": "https://www.saucedemo.com/",
+        "assertion_mode": "contains",
+        "assertion_basis": "navigate result URL https://www.saucedemo.com/ and title Swag Labs; the form was read in a clean isolated tab (login form with Username, Password, Login); no snapshot in the person's tab",
+        "snapshot_skipped": "login page"
+      },
+      "code": "await page.goto('https://www.saucedemo.com/');",
+      "ok": true, "error": null, "duration_ms": null,
+      "url_after": "https://www.saucedemo.com/",
+      "snapshot_ref": null,
+      "source": null, "reused_from": null, "dom_hash": null, "ref_number": null, "locator_id": null,
+      "repository_source": null, "repository_match": null
+    },
+    {
+      "seq": 2, "step_no": 2, "attempt": 1, "ts": null,
+      "tool": "browser_hover", "action": "hover",
+      "locator": "page.getByRole('textbox', { name: 'Username' })", "locator_source": "role", "locator_confidence": "medium",
+      "validation_status": "unverified", "validation_reason": "login_form: hover-checked in an isolated tab, never typed into",
+      "step_result": null, "step_result_reason": null,
+      "element_description": "Username textbox", "ref": null, "value": null, "value_masked": false,
+      "args": {
+        "login_form": true, "isolated_context": "login-form", "expected_cardinality": "one",
+        "strict_mode_unique": true, "name_match": "exact", "snapshot_skipped": "login page",
+        "ref_number": "REF001", "locator_id": "LOC001", "repository_source": "new_extraction"
+      },
+      "code": "await page.getByRole('textbox', { name: 'Username' }).hover();",
+      "ok": true, "error": null, "duration_ms": null,
+      "url_after": null, "snapshot_ref": null,
+      "source": "fresh", "reused_from": null,
+      "dom_hash": "08b1cc9c3e69d5223e7a1baae514bd55503c10be1a79b0043b43b0c8d15b6a2e",
+      "ref_number": "REF001", "locator_id": "LOC001",
+      "repository_source": "new_extraction", "repository_match": null
+    },
+    {
+      "seq": 3, "step_no": 2, "attempt": 1, "ts": null,
+      "tool": "browser_hover", "action": "hover",
+      "locator": "page.getByRole('textbox', { name: 'Password' })", "locator_source": "role", "locator_confidence": "medium",
+      "validation_status": "unverified", "validation_reason": "login_form: hover-checked in an isolated tab, never typed into",
+      "step_result": null, "step_result_reason": null,
+      "element_description": "Password textbox", "ref": null, "value": null, "value_masked": false,
+      "args": {
+        "login_form": true, "isolated_context": "login-form", "expected_cardinality": "one",
+        "strict_mode_unique": true, "name_match": "exact", "snapshot_skipped": "login page",
+        "ref_number": "REF001", "locator_id": "LOC002", "repository_source": "new_extraction"
+      },
+      "code": "await page.getByRole('textbox', { name: 'Password' }).hover();",
+      "ok": true, "error": null, "duration_ms": null,
+      "url_after": null, "snapshot_ref": null,
+      "source": "fresh", "reused_from": null,
+      "dom_hash": "08b1cc9c3e69d5223e7a1baae514bd55503c10be1a79b0043b43b0c8d15b6a2e",
+      "ref_number": "REF001", "locator_id": "LOC002",
+      "repository_source": "new_extraction", "repository_match": null
+    },
+    {
+      "seq": 4, "step_no": 2, "attempt": 1, "ts": null,
+      "tool": "browser_hover", "action": "hover",
+      "locator": "page.getByRole('button', { name: 'Login' })", "locator_source": "role", "locator_confidence": "medium",
+      "validation_status": "unverified", "validation_reason": "login_form: hover-checked in an isolated tab, never typed into",
+      "step_result": null, "step_result_reason": null,
+      "element_description": "Login button", "ref": null, "value": null, "value_masked": false,
+      "args": {
+        "login_form": true, "isolated_context": "login-form", "expected_cardinality": "one",
+        "strict_mode_unique": true, "name_match": "exact", "snapshot_skipped": "login page",
+        "ref_number": "REF001", "locator_id": "LOC003", "repository_source": "new_extraction"
+      },
+      "code": "await page.getByRole('button', { name: 'Login' }).hover();",
+      "ok": true, "error": null, "duration_ms": null,
+      "url_after": null, "snapshot_ref": null,
+      "source": "fresh", "reused_from": null,
+      "dom_hash": "08b1cc9c3e69d5223e7a1baae514bd55503c10be1a79b0043b43b0c8d15b6a2e",
+      "ref_number": "REF001", "locator_id": "LOC003",
+      "repository_source": "new_extraction", "repository_match": null
+    },
+    {
+      "seq": 5, "step_no": 2, "attempt": 1, "ts": null,
+      "tool": "browser_wait_for", "action": "wait",
+      "locator": null, "locator_source": "none", "locator_confidence": "unknown",
+      "validation_status": null, "validation_reason": null,
+      "step_result": "passed", "step_result_reason": null,
+      "element_description": "Username field (typed by the person)", "ref": null, "value": null, "value_masked": false,
+      "args": {
+        "step_text": "Enter username",
+        "expected_result": "Username should be entered",
+        "human_input": true, "login": "typed_by_person", "waited_ms": null,
+        "assertion_mode": "contains",
+        "assertion_basis": "field values are never read; the login completed (URL /inventory.html reached), which shows the username was entered",
+        "snapshot_skipped": "login page"
+      },
+      "code": null,
+      "ok": true, "error": null, "duration_ms": null,
+      "url_after": null, "snapshot_ref": null,
+      "source": null, "reused_from": null, "dom_hash": null, "ref_number": null, "locator_id": null,
+      "repository_source": null, "repository_match": null
+    },
+    {
+      "seq": 6, "step_no": 3, "attempt": 1, "ts": null,
+      "tool": "browser_wait_for", "action": "wait",
+      "locator": null, "locator_source": "none", "locator_confidence": "unknown",
+      "validation_status": null, "validation_reason": null,
+      "step_result": "passed", "step_result_reason": null,
+      "element_description": "Password field (typed by the person)", "ref": null, "value": null, "value_masked": false,
+      "args": {
+        "step_text": "Enter the Password field value (typed by the person)",
+        "expected_result": "The Password field should be filled",
+        "human_input": true, "login": "typed_by_person", "waited_ms": null,
+        "assertion_mode": "contains",
+        "assertion_basis": "field values are never read; the login completed (URL /inventory.html reached), which shows the password field was filled",
+        "snapshot_skipped": "login page"
+      },
+      "code": null,
+      "ok": true, "error": null, "duration_ms": null,
+      "url_after": null, "snapshot_ref": null,
+      "source": null, "reused_from": null, "dom_hash": null, "ref_number": null, "locator_id": null,
+      "repository_source": null, "repository_match": null
+    },
+    {
+      "seq": 7, "step_no": 4, "attempt": 1, "ts": "2026-12-14T09:01:36.285Z",
+      "tool": "browser_wait_for", "action": "wait",
+      "locator": null, "locator_source": "none", "locator_confidence": "unknown",
+      "validation_status": null, "validation_reason": null,
+      "step_result": "passed", "step_result_reason": null,
+      "element_description": "Login button (clicked by the person)", "ref": null, "value": null, "value_masked": false,
+      "args": {
+        "step_text": "Click Login button",
+        "expected_result": "User should successfully log in",
+        "human_input": true, "login": "typed_by_person", "waited_ms": null,
+        "assertion_mode": "contains",
+        "assertion_basis": "two clock readings (09:01:36 and 09:01:50) showed https://www.saucedemo.com/inventory.html, then one snapshot showed the Products page (banner, Products title, product list)",
+        "settle_ms": null, "full_page": false
+      },
+      "code": null,
+      "ok": true, "error": null, "duration_ms": null,
+      "url_after": "https://www.saucedemo.com/inventory.html",
+      "snapshot_ref": "screenshots/TC001/step-04-click-login.png",
+      "source": null, "reused_from": null,
+      "dom_hash": "965ba066c6c195e5016b808aaa368157a9b75007d4c0c3842c1f3cc62ad3795f",
+      "ref_number": null, "locator_id": null,
+      "repository_source": null, "repository_match": null
+    },
+    {
+      "seq": 8, "step_no": 5, "attempt": 1, "ts": "2026-12-14T09:01:59.172Z",
+      "tool": "browser_snapshot", "action": "assert",
+      "locator": "page.locator('xpath=//span[@data-test=\"title\"]')", "locator_source": "xpath", "locator_confidence": "high",
+      "validation_status": "passed", "validation_reason": null,
+      "step_result": "passed", "step_result_reason": null,
+      "element_description": "Products page title", "ref": "e15", "value": null, "value_masked": false,
+      "args": {
+        "step_text": "Verify the Products heading",
+        "expected_result": "Products page should be displayed",
+        "expected_cardinality": "one",
+        "strict_mode_unique": true,
+        "name_match": "not_applicable",
+        "name_match_basis": { "role": "generic", "input_type": null, "label_text": "Products", "label_source": "nearby" },
+        "assertion_mode": "exact",
+        "full_page": false
+      },
+      "code": "await page.locator('xpath=//span[@data-test=\"title\"]').ariaSnapshot();",
+      "ok": true, "error": null, "duration_ms": null,
+      "url_after": "https://www.saucedemo.com/inventory.html",
+      "snapshot_ref": "screenshots/TC001/step-05-verify-products-heading.png",
+      "source": "fresh", "reused_from": null,
+      "dom_hash": "965ba066c6c195e5016b808aaa368157a9b75007d4c0c3842c1f3cc62ad3795f",
+      "ref_number": "REF002", "locator_id": "LOC004",
+      "repository_source": "new_extraction", "repository_match": null
+    }
+  ]
+}

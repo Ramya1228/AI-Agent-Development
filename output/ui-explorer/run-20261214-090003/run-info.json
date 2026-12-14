@@ -1,0 +1,62 @@
+{
+  "schema_version": "1",
+  "run_id": "run-20261214-090003",
+  "run_kind": "explore",
+  "replay_of": null,
+  "dry_run": false,
+  "input_mode": "chat",
+  "input_source": "chat",
+  "application_url": "https://www.saucedemo.com/",
+  "application_url_source": "user request and test case header (same URL)",
+  "confirmed_by": "user",
+  "started_at": "2026-12-14T09:00:03.626Z",
+  "finished_at": "2026-12-14T09:01:59.827Z",
+  "total_ms": 116201,
+  "outcome": "passed",
+  "test_cases": [
+    {
+      "test_case_id": "TC001",
+      "test_case_path": null,
+      "outcome": "passed",
+      "failed_at_step": null,
+      "total_ms": null,
+      "steps_total": 5,
+      "steps_passed": 5,
+      "steps_skipped": 0,
+      "locator_file": "locators/TC001.json",
+      "repository_trace_file": "locators/TC001_locators.json"
+    }
+  ],
+  "user_choices": [],
+  "auth_redirect_domains": [],
+  "not_applied": ["capture_screenshots false (step screenshots are mandatory evidence; they are still taken)"],
+  "console_errors": 7,
+  "network_errors": [
+    { "test_case_id": "TC001", "method": "POST", "host": "events.backtrace.io", "same_origin": false, "path": "/api/unique-events/submit", "status": 401 },
+    { "test_case_id": "TC001", "method": "POST", "host": "events.backtrace.io", "same_origin": false, "path": "/api/summed-events/submit", "status": 401 },
+    { "test_case_id": "TC001", "method": "POST", "host": "events.backtrace.io", "same_origin": false, "path": "/api/summed-events/submit", "status": 401 },
+    { "test_case_id": "TC001", "method": "POST", "host": "events.backtrace.io", "same_origin": false, "path": "/api/unique-events/submit", "status": 401 },
+    { "test_case_id": "TC001", "method": "POST", "host": "events.backtrace.io", "same_origin": false, "path": "/api/summed-events/submit", "status": 401 },
+    { "test_case_id": "TC001", "method": "POST", "host": "events.backtrace.io", "same_origin": false, "path": "/api/unique-events/submit", "status": 401 }
+  ],
+  "reuse_summary": { "reused": 0, "rediscovered": 0, "fresh": 4 },
+  "repository_summary": { "reused": 0, "re_extracted": 0, "new": 4, "hashes_adopted": 0, "signatures_stored": 0 },
+  "possible_defects": [],
+  "blocking_failures": [],
+  "comparison": [],
+  "failed_attempts": [],
+  "screenshot_check": [
+    { "test_case_id": "TC001", "step_no": 4, "file": "screenshots/TC001/step-04-click-login.png", "exists": true, "skipped": false },
+    { "test_case_id": "TC001", "step_no": 5, "file": "screenshots/TC001/step-05-verify-products-heading.png", "exists": true, "skipped": false }
+  ],
+  "files_written": [
+    "run-input.json",
+    "run-info.json",
+    "locators/TC001.json",
+    "locators/TC001_locators.json",
+    "screenshots/TC001/step-04-click-login.png",
+    "screenshots/TC001/step-05-verify-products-heading.png",
+    "exploration-report.md"
+  ],
+  "notes": "Steps 1-3 have no screenshot: the login page must never be captured (Core policy 7). Login-form locators were read in a clean isolated tab; the repository now holds REF001 (login form) and REF002 (Products page)."
+}
