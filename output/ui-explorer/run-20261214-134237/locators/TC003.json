@@ -1,0 +1,128 @@
+{
+  "test_case_id": "TC003",
+  "test_case_path": null,
+  "application_url": "https://www.saucedemo.com/",
+  "run_id": "run-20261214-134237",
+  "explored_at": "2026-12-14T13:42:37.746Z",
+  "timing": {
+    "clock": "browser Date.now() via dom-hasher.js",
+    "started_at": "2026-12-14T13:42:54.359Z",
+    "finished_at": "2026-12-14T13:45:14.238Z",
+    "total_ms": null,
+    "steps": [
+      {"step_no": 1, "started_at": "2026-12-14T13:42:54.359Z", "finished_at": "2026-12-14T13:43:20.291Z", "duration_ms": 25932},
+      {"step_no": 2, "started_at": "2026-12-14T13:43:20.291Z", "finished_at": null, "duration_ms": null},
+      {"step_no": 3, "started_at": null, "finished_at": null, "duration_ms": null},
+      {"step_no": 4, "started_at": null, "finished_at": "2026-12-14T13:44:00.706Z", "duration_ms": null},
+      {"step_no": 5, "started_at": "2026-12-14T13:44:00.706Z", "finished_at": "2026-12-14T13:44:16.465Z", "duration_ms": 15759},
+      {"step_no": 6, "started_at": "2026-12-14T13:44:16.465Z", "finished_at": "2026-12-14T13:44:27.534Z", "duration_ms": 11069},
+      {"step_no": 7, "started_at": "2026-12-14T13:44:27.534Z", "finished_at": "2026-12-14T13:44:28.293Z", "duration_ms": 759},
+      {"step_no": 8, "started_at": "2026-12-14T13:44:28.293Z", "finished_at": "2026-12-14T13:44:53.651Z", "duration_ms": 25358},
+      {"step_no": 9, "started_at": "2026-12-14T13:44:53.651Z", "finished_at": "2026-12-14T13:45:13.484Z", "duration_ms": 19833},
+      {"step_no": 10, "started_at": "2026-12-14T13:45:13.484Z", "finished_at": "2026-12-14T13:45:14.238Z", "duration_ms": 754}
+    ]
+  },
+  "skipped_steps": [],
+  "steps": [
+    {
+      "seq": 1, "step_no": 1, "attempt": 1, "ts": "2026-12-14T13:42:54.359Z",
+      "tool": "browser_navigate", "action": "navigate", "locator": null, "locator_source": "none", "locator_confidence": "unknown",
+      "validation_status": null, "validation_reason": null, "step_result": "passed", "step_result_reason": null,
+      "element_description": null, "ref": null, "value": null, "value_masked": false,
+      "args": {"url": "https://www.saucedemo.com/", "step_text": "Open the application URL", "expected_result": "Login page is displayed", "assertion_mode": "contains", "assertion_basis": "URL https://www.saucedemo.com/ and title Swag Labs, the recorded login page for this origin (REF001, page_url /)", "snapshot_skipped": "login page", "settle_ms": null},
+      "code": "await page.goto('https://www.saucedemo.com/');",
+      "ok": true, "error": null, "duration_ms": null, "url_after": "https://www.saucedemo.com/", "snapshot_ref": null,
+      "source": null, "reused_from": null, "dom_hash": null, "ref_number": null, "locator_id": null, "repository_source": null
+    },
+    {
+      "seq": 2, "step_no": 2, "attempt": 1, "ts": "2026-12-14T13:43:20.291Z",
+      "tool": null, "action": "reuse", "locator": "page.getByRole('textbox', { name: 'Username' })", "locator_source": "role", "locator_confidence": "medium",
+      "validation_status": "unverified", "validation_reason": "login_form: reused from the repository, not re-validated this run", "step_result": "not_checked", "step_result_reason": "login page is never snapshotted; the value is typed by the person and not observable",
+      "element_description": "Username textbox", "ref": null, "value": null, "value_masked": false,
+      "args": {"login_form": true, "isolated_context": null, "tab_skipped": true, "repository_source": "repository_reuse", "reuse_confirmed": true, "step_text": "Enter valid username", "expected_result": "Username is entered", "human_input": true, "login": "typed_by_person", "waited_ms": null, "assertion_mode": "exact", "assertion_basis": "not observable on a login page", "snapshot_skipped": "login page"},
+      "code": null,
+      "ok": true, "error": null, "duration_ms": null, "url_after": null, "snapshot_ref": null,
+      "source": "reused", "reused_from": "locator-repository/dom_locator_repository.json#REF001/LOC001", "dom_hash": "08b1cc9c3e69d5223e7a1baae514bd55503c10be1a79b0043b43b0c8d15b6a2e", "ref_number": "REF001", "locator_id": "LOC001", "repository_source": "repository_reuse", "execution_mode": "human"
+    },
+    {
+      "seq": 3, "step_no": 3, "attempt": 1, "ts": null,
+      "tool": null, "action": "reuse", "locator": "page.getByRole('textbox', { name: 'Password' })", "locator_source": "role", "locator_confidence": "medium",
+      "validation_status": "unverified", "validation_reason": "login_form: reused from the repository, not re-validated this run", "step_result": "not_checked", "step_result_reason": "login page is never snapshotted; the value is typed by the person and not observable",
+      "element_description": "Password textbox", "ref": null, "value": null, "value_masked": false,
+      "args": {"login_form": true, "isolated_context": null, "tab_skipped": true, "repository_source": "repository_reuse", "reuse_confirmed": true, "step_text": "Enter the valid second login field value (typed by person)", "expected_result": "Second login field is filled", "human_input": true, "login": "typed_by_person", "waited_ms": null, "assertion_mode": "exact", "assertion_basis": "not observable on a login page", "snapshot_skipped": "login page"},
+      "code": null,
+      "ok": true, "error": null, "duration_ms": null, "url_after": null, "snapshot_ref": null,
+      "source": "reused", "reused_from": "locator-repository/dom_locator_repository.json#REF001/LOC002", "dom_hash": "08b1cc9c3e69d5223e7a1baae514bd55503c10be1a79b0043b43b0c8d15b6a2e", "ref_number": "REF001", "locator_id": "LOC002", "repository_source": "repository_reuse", "execution_mode": "human"
+    },
+    {
+      "seq": 4, "step_no": 4, "attempt": 1, "ts": null,
+      "tool": null, "action": "reuse", "locator": "page.getByRole('button', { name: 'Login' })", "locator_source": "role", "locator_confidence": "medium",
+      "validation_status": "unverified", "validation_reason": "login_form: reused from the repository, not re-validated this run", "step_result": "passed", "step_result_reason": null,
+      "element_description": "Login button", "ref": null, "value": null, "value_masked": false,
+      "args": {"login_form": true, "isolated_context": null, "tab_skipped": true, "repository_source": "repository_reuse", "reuse_confirmed": true, "step_text": "Click Login", "expected_result": "Products page is displayed", "human_input": true, "login": "typed_by_person", "waited_ms": 40415, "assertion_mode": "contains", "assertion_basis": "URL /inventory.html, heading Products and product list present in snapshot", "full_page": false},
+      "code": null,
+      "ok": true, "error": null, "duration_ms": null, "url_after": "https://www.saucedemo.com/inventory.html", "snapshot_ref": "screenshots/TC003/step-04-click-login.png",
+      "source": "reused", "reused_from": "locator-repository/dom_locator_repository.json#REF001/LOC003", "dom_hash": "08b1cc9c3e69d5223e7a1baae514bd55503c10be1a79b0043b43b0c8d15b6a2e", "ref_number": "REF001", "locator_id": "LOC003", "repository_source": "repository_reuse", "execution_mode": "human"
+    },
+    {
+      "seq": 5, "step_no": 5, "attempt": 1, "ts": "2026-12-14T13:44:00.706Z",
+      "tool": "browser_snapshot", "action": "assert", "locator": "page.getByRole('img', { name: 'Sauce Labs Bike Light' })", "locator_source": "role", "locator_confidence": "high",
+      "validation_status": "passed", "validation_reason": null, "step_result": "passed", "step_result_reason": null,
+      "element_description": "Sauce Labs Bike Light product image", "ref": "e39", "value": null, "value_masked": false,
+      "args": {"step_text": "Locate Sauce Labs Bike Light", "expected_result": "Product is visible", "expected_cardinality": "one", "strict_mode_unique": null, "name_match": "exact", "assertion_mode": "exact", "full_page": false},
+      "code": null,
+      "ok": true, "error": null, "duration_ms": null, "url_after": "https://www.saucedemo.com/inventory.html", "snapshot_ref": "screenshots/TC003/step-05-locate-bike-light.png",
+      "source": "reused", "reused_from": "locator-repository/dom_locator_repository.json#REF002/LOC009", "dom_hash": "965ba066c6c195e5016b808aaa368157a9b75007d4c0c3842c1f3cc62ad3795f", "ref_number": "REF002", "locator_id": "LOC009", "repository_source": "repository_reuse", "repository_match": "exact"
+    },
+    {
+      "seq": 6, "step_no": 6, "attempt": 1, "ts": "2026-12-14T13:44:16.465Z",
+      "tool": "browser_click", "action": "click", "locator": "page.locator('#add-to-cart-sauce-labs-bike-light')", "locator_source": "id", "locator_confidence": "high",
+      "validation_status": "passed", "validation_reason": null, "step_result": "passed", "step_result_reason": null,
+      "element_description": "Add to cart button for Sauce Labs Bike Light", "ref": "e47", "value": null, "value_masked": false,
+      "args": {"step_text": "Click Add to cart for Sauce Labs Bike Light", "expected_result": "Button changes to Remove", "expected_cardinality": "one", "strict_mode_unique": true, "name_match": "exact", "assertion_mode": "exact", "settle_ms": null, "full_page": false},
+      "code": "await page.locator('#add-to-cart-sauce-labs-bike-light').click();",
+      "ok": true, "error": null, "duration_ms": null, "url_after": "https://www.saucedemo.com/inventory.html", "snapshot_ref": "screenshots/TC003/step-06-add-bike-light-to-cart.png",
+      "source": "reused", "reused_from": "locator-repository/dom_locator_repository.json#REF002/LOC010", "dom_hash": "965ba066c6c195e5016b808aaa368157a9b75007d4c0c3842c1f3cc62ad3795f", "ref_number": "REF002", "locator_id": "LOC010", "repository_source": "repository_reuse", "repository_match": "exact"
+    },
+    {
+      "seq": 7, "step_no": 7, "attempt": 1, "ts": "2026-12-14T13:44:27.534Z",
+      "tool": "browser_snapshot", "action": "assert", "locator": "page.getByRole('button', { name: 'Cart,' })", "locator_source": "role", "locator_confidence": "high",
+      "validation_status": "passed", "validation_reason": null, "step_result": "passed", "step_result_reason": null,
+      "element_description": "Shopping cart button with badge", "ref": "e105", "value": null, "value_masked": false,
+      "args": {"step_text": "Verify cart icon", "expected_result": "Cart badge displays 1", "expected_cardinality": "one", "strict_mode_unique": true, "name_match": "contains", "assertion_mode": "contains", "full_page": false},
+      "code": null,
+      "ok": true, "error": null, "duration_ms": null, "url_after": "https://www.saucedemo.com/inventory.html", "snapshot_ref": "screenshots/TC003/step-07-verify-cart-badge.png",
+      "source": "reused", "reused_from": "locator-repository/dom_locator_repository.json#REF002/LOC007", "dom_hash": "965ba066c6c195e5016b808aaa368157a9b75007d4c0c3842c1f3cc62ad3795f", "ref_number": "REF002", "locator_id": "LOC007", "repository_source": "repository_reuse", "repository_match": "exact"
+    },
+    {
+      "seq": 8, "step_no": 8, "attempt": 1, "ts": "2026-12-14T13:44:28.293Z",
+      "tool": "browser_click", "action": "click", "locator": "page.getByRole('button', { name: 'Cart,' })", "locator_source": "role", "locator_confidence": "high",
+      "validation_status": "passed", "validation_reason": null, "step_result": "passed", "step_result_reason": null,
+      "element_description": "Shopping cart button with badge", "ref": "e105", "value": null, "value_masked": false,
+      "args": {"step_text": "Click shopping cart icon", "expected_result": "Cart page is displayed", "expected_cardinality": "one", "strict_mode_unique": true, "name_match": "contains", "assertion_mode": "contains", "settle_ms": null, "full_page": false},
+      "code": "await page.getByRole('button', { name: 'Cart,' }).click();",
+      "ok": true, "error": null, "duration_ms": null, "url_after": "https://www.saucedemo.com/cart.html", "snapshot_ref": "screenshots/TC003/step-08-click-cart-icon.png",
+      "source": "reused", "reused_from": "locator-repository/dom_locator_repository.json#REF002/LOC007", "dom_hash": "965ba066c6c195e5016b808aaa368157a9b75007d4c0c3842c1f3cc62ad3795f", "ref_number": "REF002", "locator_id": "LOC007", "repository_source": "repository_reuse", "repository_match": "exact"
+    },
+    {
+      "seq": 9, "step_no": 9, "attempt": 1, "ts": "2026-12-14T13:44:53.651Z",
+      "tool": "browser_snapshot", "action": "assert", "locator": "page.getByRole('button', { name: 'View details for Sauce Labs Bike Light' })", "locator_source": "role", "locator_confidence": "high",
+      "validation_status": "passed", "validation_reason": null, "step_result": "passed", "step_result_reason": null,
+      "element_description": "Sauce Labs Bike Light cart item", "ref": "e130", "value": null, "value_masked": false,
+      "args": {"step_text": "Verify Sauce Labs Bike Light is listed", "expected_result": "Product appears in cart", "expected_cardinality": "one", "strict_mode_unique": null, "name_match": "exact", "assertion_mode": "exact", "full_page": false},
+      "code": null,
+      "ok": true, "error": null, "duration_ms": null, "url_after": "https://www.saucedemo.com/cart.html", "snapshot_ref": "screenshots/TC003/step-09-verify-bike-light-listed.png",
+      "source": "reused", "reused_from": "locator-repository/dom_locator_repository.json#REF004/LOC011", "dom_hash": "779f640dc13d209c4f833c27d74a497593707b58f038d4570fdbd5179f691caa", "ref_number": "REF004", "locator_id": "LOC011", "repository_source": "repository_reuse", "repository_match": "exact"
+    },
+    {
+      "seq": 10, "step_no": 10, "attempt": 1, "ts": "2026-12-14T13:45:13.484Z",
+      "tool": "browser_snapshot", "action": "assert", "locator": "page.locator('xpath=//div[@data-test=\"cart-list\"]//div[@data-test=\"item-quantity\"]')", "locator_source": "xpath", "locator_confidence": "high",
+      "validation_status": "passed", "validation_reason": null, "step_result": "passed", "step_result_reason": null,
+      "element_description": "Cart item quantity", "ref": "e128", "value": null, "value_masked": false,
+      "args": {"step_text": "Verify product quantity", "expected_result": "Quantity is 1", "expected_cardinality": "many", "strict_mode_unique": null, "name_match": "not_applicable", "name_match_basis": {"role": "generic", "input_type": null, "label_text": "QTY", "label_source": "nearby"}, "assertion_mode": "exact", "full_page": false},
+      "code": null,
+      "ok": true, "error": null, "duration_ms": null, "url_after": "https://www.saucedemo.com/cart.html", "snapshot_ref": "screenshots/TC003/step-10-verify-quantity.png",
+      "source": "fresh", "reused_from": null, "dom_hash": "779f640dc13d209c4f833c27d74a497593707b58f038d4570fdbd5179f691caa", "ref_number": "REF004", "locator_id": "LOC012", "repository_source": "new_extraction"
+    }
+  ]
+}

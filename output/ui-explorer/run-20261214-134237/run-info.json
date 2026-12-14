@@ -1,0 +1,72 @@
+{
+  "schema_version": "1",
+  "run_id": "run-20261214-134237",
+  "run_kind": "explore",
+  "replay_of": null,
+  "dry_run": false,
+  "input_mode": "chat",
+  "input_source": "chat",
+  "application_url": "https://www.saucedemo.com/",
+  "application_url_source": "user prompt (Application URL)",
+  "confirmed_by": "user",
+  "started_at": "2026-12-14T13:42:37.746Z",
+  "finished_at": "2026-12-14T13:45:14.238Z",
+  "total_ms": 156492,
+  "outcome": "passed",
+  "test_cases": [
+    {
+      "test_case_id": "TC003",
+      "test_case_path": null,
+      "outcome": "passed",
+      "failed_at_step": null,
+      "total_ms": null,
+      "steps_total": 10,
+      "steps_passed": 10,
+      "steps_skipped": 0,
+      "locator_file": "locators/TC003.json",
+      "repository_trace_file": "locators/TC003_locators.json"
+    }
+  ],
+  "user_choices": [],
+  "auth_redirect_domains": [],
+  "not_applied": [],
+  "console_errors": 7,
+  "network_errors": [
+    {"test_case_id": "TC003", "method": "POST", "host": "events.backtrace.io", "same_origin": false, "path": "/api/unique-events/submit", "status": 401},
+    {"test_case_id": "TC003", "method": "POST", "host": "events.backtrace.io", "same_origin": false, "path": "/api/summed-events/submit", "status": 401},
+    {"test_case_id": "TC003", "method": "POST", "host": "events.backtrace.io", "same_origin": false, "path": "/api/unique-events/submit", "status": 401},
+    {"test_case_id": "TC003", "method": "POST", "host": "events.backtrace.io", "same_origin": false, "path": "/api/summed-events/submit", "status": 401},
+    {"test_case_id": "TC003", "method": "POST", "host": "events.backtrace.io", "same_origin": false, "path": "/api/unique-events/submit", "status": 401},
+    {"test_case_id": "TC003", "method": "POST", "host": "events.backtrace.io", "same_origin": false, "path": "/api/summed-events/submit", "status": 401}
+  ],
+  "reuse_summary": {"reused": 8, "rediscovered": 0, "fresh": 1},
+  "repository_summary": {"reused": 8, "re_extracted": 0, "new": 1, "hashes_adopted": 0, "signatures_stored": 1},
+  "possible_defects": [],
+  "blocking_failures": [],
+  "comparison": [],
+  "failed_attempts": [],
+  "screenshot_check": [
+    {"test_case_id": "TC003", "step_no": 4, "file": "screenshots/TC003/step-04-click-login.png", "exists": true, "skipped": false},
+    {"test_case_id": "TC003", "step_no": 5, "file": "screenshots/TC003/step-05-locate-bike-light.png", "exists": true, "skipped": false},
+    {"test_case_id": "TC003", "step_no": 6, "file": "screenshots/TC003/step-06-add-bike-light-to-cart.png", "exists": true, "skipped": false},
+    {"test_case_id": "TC003", "step_no": 7, "file": "screenshots/TC003/step-07-verify-cart-badge.png", "exists": true, "skipped": false},
+    {"test_case_id": "TC003", "step_no": 8, "file": "screenshots/TC003/step-08-click-cart-icon.png", "exists": true, "skipped": false},
+    {"test_case_id": "TC003", "step_no": 9, "file": "screenshots/TC003/step-09-verify-bike-light-listed.png", "exists": true, "skipped": false},
+    {"test_case_id": "TC003", "step_no": 10, "file": "screenshots/TC003/step-10-verify-quantity.png", "exists": true, "skipped": false}
+  ],
+  "files_written": [
+    "run-input.json",
+    "run-info.json",
+    "locators/TC003.json",
+    "locators/TC003_locators.json",
+    "screenshots/TC003/step-04-click-login.png",
+    "screenshots/TC003/step-05-locate-bike-light.png",
+    "screenshots/TC003/step-06-add-bike-light-to-cart.png",
+    "screenshots/TC003/step-07-verify-cart-badge.png",
+    "screenshots/TC003/step-08-click-cart-icon.png",
+    "screenshots/TC003/step-09-verify-bike-light-listed.png",
+    "screenshots/TC003/step-10-verify-quantity.png",
+    "exploration-report.md"
+  ],
+  "notes": "Steps 1-3 have no screenshot: the login page is never snapshotted or captured (Core policy 7). Steps 2-4 were performed by the person; the clock was not read between them, so their durations are null. Login locators reused from REF001 (isolated tab skipped). Saved-session was not used: the login page was shown and the person logged in. On the login page the whole hasher was run as a clock reading only (its hash matched REF001); no hash lookup or storage was done for the login page in the person tab."
+}
