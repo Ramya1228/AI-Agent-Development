@@ -1,0 +1,80 @@
+{
+  "confirmed_by": "user",
+  "warnings": [
+    "Test case supplied in chat (Mode B); URL taken from the request and the test case header, both https://www.saucedemo.com/.",
+    "Read-only unlocked by the user (source user_message) so step 6 can add to the cart. Purchase, payment, delete, send_email and logout stay forbidden; the run never checks out.",
+    "Login steps 2-4 are performed by you typing the username and password into the browser window; they are never given to the agent."
+  ],
+  "input": {
+    "target": {
+      "platform": "web",
+      "start_url": "https://www.saucedemo.com/",
+      "app_id": null,
+      "environment": "staging"
+    },
+    "goal": "Run test case TC002: Verify user can add a product to the cart",
+    "mode": "test_flow",
+    "run_kind": "explore",
+    "dry_run": false,
+    "test_case_paths": [],
+    "flow_steps": [
+      "1. Open the application URL -> Login page is displayed",
+      "2. Enter valid username -> Username is entered",
+      "3. Enter valid password -> Password field is filled in by the person",
+      "4. Click Login -> Products page is displayed",
+      "5. Locate Sauce Labs Backpack -> Product is visible",
+      "6. Click Add to cart for Sauce Labs Backpack -> Button changes to Remove",
+      "7. Verify cart icon -> Cart badge displays 1",
+      "8. Click shopping cart icon -> Cart page is displayed",
+      "9. Verify Sauce Labs Backpack is listed -> Product appears in cart",
+      "10. Verify product quantity -> Quantity is 1"
+    ],
+    "success_criteria": [
+      "Sauce Labs Backpack is successfully added to the shopping cart"
+    ],
+    "test_data": {
+      "product": "Sauce Labs Backpack",
+      "expected_cart_quantity": "1"
+    },
+    "notes": "Preconditions: application accessible; user has valid login credentials; user logged in; Products page displayed.",
+    "auth": {
+      "required": true,
+      "method": "form_login",
+      "login_wait_seconds": 300
+    },
+    "data_needs": [
+      {
+        "step": 2,
+        "field": "Username",
+        "value_source": "human",
+        "test_data_key": null
+      },
+      {
+        "step": 3,
+        "field": "Password",
+        "value_source": "human",
+        "test_data_key": null
+      }
+    ],
+    "skipped_steps": [],
+    "safety": {
+      "read_only": false,
+      "forbidden_actions": [
+        "delete",
+        "purchase",
+        "payment",
+        "send_email",
+        "logout"
+      ],
+      "require_confirmation_for": [],
+      "unlocked_actions": [
+        {
+          "action": "read_only",
+          "source": "user_message",
+          "evidence": "allow read_only false (adding to cart is fine; never check out)"
+        }
+      ],
+      "sensitive_test_data_keys": []
+    }
+  }
+}

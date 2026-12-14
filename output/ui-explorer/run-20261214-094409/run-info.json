@@ -1,0 +1,168 @@
+{
+  "schema_version": "1",
+  "run_id": "run-20261214-094409",
+  "run_kind": "explore",
+  "replay_of": null,
+  "dry_run": false,
+  "input_mode": "chat",
+  "input_source": "chat",
+  "application_url": "https://www.saucedemo.com/",
+  "application_url_source": "request and test case header (both https://www.saucedemo.com/)",
+  "confirmed_by": "user",
+  "started_at": "2026-12-14T09:44:09.430Z",
+  "finished_at": "2026-12-14T09:46:45.451Z",
+  "total_ms": 156021,
+  "outcome": "passed",
+  "test_cases": [
+    {
+      "test_case_id": "TC002",
+      "test_case_path": null,
+      "outcome": "passed",
+      "failed_at_step": null,
+      "total_ms": 156021,
+      "steps_total": 10,
+      "steps_passed": 10,
+      "steps_skipped": 0,
+      "locator_file": "locators/TC002.json",
+      "repository_trace_file": "locators/TC002_locators.json"
+    }
+  ],
+  "user_choices": [],
+  "auth_redirect_domains": [],
+  "not_applied": [
+    "capture_screenshots false (step screenshots are mandatory evidence; they are still taken)"
+  ],
+  "console_errors": 7,
+  "network_errors": [
+    {
+      "test_case_id": "TC002",
+      "method": "POST",
+      "host": "events.backtrace.io",
+      "same_origin": false,
+      "path": "/api/unique-events/submit",
+      "status": 401
+    },
+    {
+      "test_case_id": "TC002",
+      "method": "POST",
+      "host": "events.backtrace.io",
+      "same_origin": false,
+      "path": "/api/summed-events/submit",
+      "status": 401
+    },
+    {
+      "test_case_id": "TC002",
+      "method": "POST",
+      "host": "events.backtrace.io",
+      "same_origin": false,
+      "path": "/api/summed-events/submit",
+      "status": 401
+    },
+    {
+      "test_case_id": "TC002",
+      "method": "POST",
+      "host": "events.backtrace.io",
+      "same_origin": false,
+      "path": "/api/unique-events/submit",
+      "status": 401
+    },
+    {
+      "test_case_id": "TC002",
+      "method": "POST",
+      "host": "events.backtrace.io",
+      "same_origin": false,
+      "path": "/api/summed-events/submit",
+      "status": 401
+    },
+    {
+      "test_case_id": "TC002",
+      "method": "POST",
+      "host": "events.backtrace.io",
+      "same_origin": false,
+      "path": "/api/unique-events/submit",
+      "status": 401
+    }
+  ],
+  "reuse_summary": {
+    "reused": 3,
+    "rediscovered": 0,
+    "fresh": 7
+  },
+  "repository_summary": {
+    "reused": 3,
+    "re_extracted": 0,
+    "new": 4,
+    "hashes_adopted": 0,
+    "signatures_stored": 0
+  },
+  "possible_defects": [],
+  "blocking_failures": [],
+  "comparison": [],
+  "failed_attempts": [],
+  "screenshot_check": [
+    {
+      "test_case_id": "TC002",
+      "step_no": 4,
+      "file": "screenshots/TC002/step-04-click-login.png",
+      "exists": true,
+      "skipped": false
+    },
+    {
+      "test_case_id": "TC002",
+      "step_no": 5,
+      "file": "screenshots/TC002/step-05-locate-backpack.png",
+      "exists": true,
+      "skipped": false
+    },
+    {
+      "test_case_id": "TC002",
+      "step_no": 6,
+      "file": "screenshots/TC002/step-06-add-backpack-to-cart.png",
+      "exists": true,
+      "skipped": false
+    },
+    {
+      "test_case_id": "TC002",
+      "step_no": 7,
+      "file": "screenshots/TC002/step-07-verify-cart-badge.png",
+      "exists": true,
+      "skipped": false
+    },
+    {
+      "test_case_id": "TC002",
+      "step_no": 8,
+      "file": "screenshots/TC002/step-08-click-cart-icon.png",
+      "exists": true,
+      "skipped": false
+    },
+    {
+      "test_case_id": "TC002",
+      "step_no": 9,
+      "file": "screenshots/TC002/step-09-verify-backpack-in-cart.png",
+      "exists": true,
+      "skipped": false
+    },
+    {
+      "test_case_id": "TC002",
+      "step_no": 10,
+      "file": "screenshots/TC002/step-10-verify-quantity.png",
+      "exists": true,
+      "skipped": false
+    }
+  ],
+  "files_written": [
+    "run-input.json",
+    "run-info.json",
+    "locators/TC002.json",
+    "locators/TC002_locators.json",
+    "screenshots/TC002/step-04-click-login.png",
+    "screenshots/TC002/step-05-locate-backpack.png",
+    "screenshots/TC002/step-06-add-backpack-to-cart.png",
+    "screenshots/TC002/step-07-verify-cart-badge.png",
+    "screenshots/TC002/step-08-click-cart-icon.png",
+    "screenshots/TC002/step-09-verify-backpack-in-cart.png",
+    "screenshots/TC002/step-10-verify-quantity.png",
+    "exploration-report.md"
+  ],
+  "notes": "Steps 1-3 have no screenshot (login page is never captured, Core policy 7). Steps 2 and 3 are step_result not_checked: the person typed the login values and the agent never observes them. The step 5 locator was strict-mode checked after the last step, on the inventory page, by a snapshot with the locator as target. Step 10's locator is unverified (unnamed node) and was not stored. The inventory page fingerprint matched REF002 exactly; signatures were not fetched because the page state had changed by the time the repository was written."
+}
