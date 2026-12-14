@@ -1,0 +1,212 @@
+{
+  "test_case_id": "USER_01",
+  "title": "User Registration, Security Answer Setup and Login",
+  "match": "MATCHED",
+  "steps": [
+    {
+      "step": 1,
+      "title": "Get security questions",
+      "match": "MATCHED",
+      "endpoint": {
+        "method": "GET",
+        "path": "/api/SecurityQuestions",
+        "summary": "List Security Questions",
+        "tags": [
+          "SecurityQuestions"
+        ],
+        "authentication": "None",
+        "parameters": [],
+        "request_body": null,
+        "response_body": {
+          "model": "SecurityQuestion",
+          "is_array": true,
+          "envelope": "{status, data[]}"
+        },
+        "status_codes": [
+          200
+        ]
+      },
+      "checks": {
+        "passed": 5,
+        "failed": 0,
+        "issues": [
+          "Response model fields id (integer) and question (string) exist; non-empty list cannot be proven from code (runtime data)."
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "title": "Register user",
+      "match": "MATCHED",
+      "endpoint": {
+        "method": "POST",
+        "path": "/api/Users",
+        "summary": "Register User",
+        "tags": [
+          "Users"
+        ],
+        "authentication": "None",
+        "parameters": [],
+        "request_body": {
+          "model": "User",
+          "content_type": "application/json",
+          "fields": {
+            "email": "str, unique, not empty",
+            "password": "str, write-only, not empty",
+            "passwordRepeat": "str, read by registration middleware (not in model), must match password",
+            "role": "str, enum customer|deluxe|accounting|admin, default customer"
+          }
+        },
+        "response_body": {
+          "model": "User",
+          "is_array": false,
+          "envelope": "{status, data}"
+        },
+        "status_codes": [
+          201,
+          400
+        ]
+      },
+      "checks": {
+        "passed": 7,
+        "failed": 0,
+        "issues": [
+          "passwordRepeat is not a User model field in the contract; it is used by registration middleware (server.ts:438-452).",
+          "Contract marks password as write-only, consistent with 'password must not be exposed'; verify at runtime."
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "title": "Create security answer",
+      "match": "MATCHED",
+      "endpoint": {
+        "method": "POST",
+        "path": "/api/SecurityAnswers",
+        "summary": "Create Security Answer",
+        "tags": [
+          "SecurityAnswers"
+        ],
+        "authentication": "None",
+        "parameters": [],
+        "request_body": {
+          "model": "SecurityAnswer",
+          "content_type": "application/json",
+          "fields": {
+            "UserId": "int, unique per answer, from POST /api/Users data.id",
+            "SecurityQuestionId": "int, from GET /api/SecurityQuestions data[].id",
+            "answer": "str"
+          }
+        },
+        "response_body": {
+          "model": "SecurityAnswer",
+          "is_array": false,
+          "envelope": "{status, data}"
+        },
+        "status_codes": [
+          201
+        ]
+      },
+      "checks": {
+        "passed": 6,
+        "failed": 0,
+        "issues": [
+          "UserId is unique, so only one answer per user is allowed; matches the execution constraint.",
+          "Dependencies on Step 1 and Step 2 are inferred by naming, not confirmed."
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "title": "Login",
+      "match": "MATCHED",
+      "endpoint": {
+        "method": "POST",
+        "path": "/rest/user/login",
+        "summary": "Login",
+        "tags": [
+          "rest",
+          "user"
+        ],
+        "authentication": "None (issues the JWT used by later calls)",
+        "parameters": [],
+        "request_body": {
+          "model": null,
+          "content_type": "application/json",
+          "fields": {
+            "email": "str",
+            "password": "str"
+          }
+        },
+        "response_body": {
+          "model": null,
+          "is_array": false,
+          "fields": {
+            "authentication": "object {token, bid, umail}, required"
+          }
+        },
+        "status_codes": [
+          200,
+          401
+        ]
+      },
+      "checks": {
+        "passed": 6,
+        "failed": 0,
+        "issues": [
+          "Users with 2FA get 401 with data.tmpToken; not applicable to a freshly registered user."
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "title": "Get current user",
+      "match": "MATCHED",
+      "endpoint": {
+        "method": "GET",
+        "path": "/rest/user/whoami",
+        "summary": "Current User",
+        "tags": [
+          "rest",
+          "user"
+        ],
+        "authentication": "Optional: JWT in token cookie (from POST /rest/user/login authentication.token); returns an empty user if missing",
+        "parameters": [
+          {
+            "name": "fields",
+            "location": "query",
+            "type": "str",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "callback",
+            "location": "query",
+            "type": "str",
+            "required": false,
+            "default": null
+          }
+        ],
+        "request_body": null,
+        "response_body": null,
+        "status_codes": [
+          200
+        ]
+      },
+      "checks": {
+        "passed": 4,
+        "failed": 0,
+        "issues": [
+          "Response schema is unknown in the contract, so user.email cannot be confirmed against a model.",
+          "Endpoint is public with optional auth: a missing or wrong token returns 200 with an empty user, so a 200 alone does not prove auth.",
+          "Cookie auth matches the test; Authorization Bearer is not read by this handler."
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "passed": 28,
+    "failed": 0,
+    "issues": []
+  }
+}
