@@ -4,45 +4,45 @@
   "source_of_truth": "api_repository.json#/endpoint_dependencies",
   "endpoint_dependencies": [
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP003",
+      "to": "EP005",
       "to_key": "GET /api/Addresss",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP004",
+      "to": "EP006",
       "to_key": "POST /api/Addresss",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP005",
+      "to": "EP007",
       "to_key": "GET /api/Addresss/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP004",
+      "from": "EP006",
       "from_key": "POST /api/Addresss",
-      "to": "EP005",
+      "to": "EP007",
       "to_key": "GET /api/Addresss/{}",
       "value": "address_id",
       "kind": "resource_id",
@@ -52,45 +52,45 @@
       "evidence": "AddressModel.findOne({id, UserId})"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP006",
+      "to": "EP008",
       "to_key": "PUT /api/Addresss/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP004",
+      "from": "EP006",
       "from_key": "POST /api/Addresss",
-      "to": "EP006",
+      "to": "EP008",
       "to_key": "PUT /api/Addresss/{}",
       "value": "address_id",
       "kind": "resource_id",
       "source_field": "data.id",
       "target": "path:id",
-      "relation": "inferred",
-      "evidence": "finale updates AddressModel by primary key; no ownership check in the pre-handler"
+      "relation": "confirmed",
+      "evidence": "same AddressModel"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP007",
+      "to": "EP009",
       "to_key": "DELETE /api/Addresss/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP004",
+      "from": "EP006",
       "from_key": "POST /api/Addresss",
-      "to": "EP007",
+      "to": "EP009",
       "to_key": "DELETE /api/Addresss/{}",
       "value": "address_id",
       "kind": "resource_id",
@@ -100,165 +100,165 @@
       "evidence": "AddressModel.destroy({id, UserId})"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP008",
+      "to": "EP010",
       "to_key": "GET /api/BasketItems",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP009",
+      "to": "EP011",
       "to_key": "POST /api/BasketItems",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP045",
-      "from_key": "GET /api/Products",
-      "to": "EP009",
-      "to_key": "POST /api/BasketItems",
-      "value": "product_id",
-      "kind": "body_value",
-      "source_field": "data[].id",
-      "target": "body:ProductId",
-      "relation": "confirmed",
-      "evidence": "quantityCheck loads QuantityModel/Product by ProductId"
-    },
-    {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP009",
+      "to": "EP011",
       "to_key": "POST /api/BasketItems",
       "value": "basket_id",
       "kind": "body_value",
       "source_field": "authentication.bid",
       "target": "body:BasketId",
       "relation": "confirmed",
-      "evidence": "addBasketItem compares BasketId with the bid stored in the token"
+      "evidence": "login returns bid = basket.id; addBasketItem compares user.bid with BasketId"
     },
     {
-      "from": "EP134",
+      "from": "EP047",
+      "from_key": "GET /api/Products",
+      "to": "EP011",
+      "to_key": "POST /api/BasketItems",
+      "value": "product_id",
+      "kind": "body_value",
+      "source_field": "data[].id",
+      "target": "body:ProductId",
+      "relation": "confirmed",
+      "evidence": "BasketItem.ProductId references Product.id; quantityCheck loads Quantity by ProductId"
+    },
+    {
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP010",
+      "to": "EP012",
       "to_key": "GET /api/BasketItems/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP009",
+      "from": "EP011",
       "from_key": "POST /api/BasketItems",
-      "to": "EP010",
+      "to": "EP012",
       "to_key": "GET /api/BasketItems/{}",
       "value": "basket_item_id",
       "kind": "resource_id",
       "source_field": "data.id",
       "target": "path:id",
-      "relation": "inferred",
-      "evidence": "read loads BasketItemModel by primary key"
-    },
-    {
-      "from": "EP134",
-      "from_key": "POST /rest/user/login",
-      "to": "EP011",
-      "to_key": "PUT /api/BasketItems/{}",
-      "value": "authentication.token",
-      "kind": "auth_token",
-      "source_field": "authentication.token",
-      "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "same BasketItemModel"
     },
     {
-      "from": "EP009",
-      "from_key": "POST /api/BasketItems",
-      "to": "EP011",
-      "to_key": "PUT /api/BasketItems/{}",
-      "value": "basket_item_id",
-      "kind": "resource_id",
-      "source_field": "data.id",
-      "target": "path:id",
-      "relation": "confirmed",
-      "evidence": "quantityCheckBeforeBasketItemUpdate loads BasketItemModel.findOne({id}) (routes/basketItems.ts:68)"
-    },
-    {
-      "from": "EP134",
-      "from_key": "POST /rest/user/login",
-      "to": "EP012",
-      "to_key": "DELETE /api/BasketItems/{}",
-      "value": "authentication.token",
-      "kind": "auth_token",
-      "source_field": "authentication.token",
-      "target": "header:Authorization",
-      "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
-    },
-    {
-      "from": "EP009",
-      "from_key": "POST /api/BasketItems",
-      "to": "EP012",
-      "to_key": "DELETE /api/BasketItems/{}",
-      "value": "basket_item_id",
-      "kind": "resource_id",
-      "source_field": "data.id",
-      "target": "path:id",
-      "relation": "inferred",
-      "evidence": "deletes BasketItemModel by primary key"
-    },
-    {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
       "to": "EP013",
+      "to_key": "PUT /api/BasketItems/{}",
+      "value": "authentication.token",
+      "kind": "auth_token",
+      "source_field": "authentication.token",
+      "target": "header:Authorization",
+      "relation": "confirmed",
+      "evidence": "authentication scheme JWTBearer"
+    },
+    {
+      "from": "EP011",
+      "from_key": "POST /api/BasketItems",
+      "to": "EP013",
+      "to_key": "PUT /api/BasketItems/{}",
+      "value": "basket_item_id",
+      "kind": "resource_id",
+      "source_field": "data.id",
+      "target": "path:id",
+      "relation": "confirmed",
+      "evidence": "same BasketItemModel"
+    },
+    {
+      "from": "EP139",
+      "from_key": "POST /rest/user/login",
+      "to": "EP014",
+      "to_key": "DELETE /api/BasketItems/{}",
+      "value": "authentication.token",
+      "kind": "auth_token",
+      "source_field": "authentication.token",
+      "target": "header:Authorization",
+      "relation": "confirmed",
+      "evidence": "authentication scheme JWTBearer"
+    },
+    {
+      "from": "EP011",
+      "from_key": "POST /api/BasketItems",
+      "to": "EP014",
+      "to_key": "DELETE /api/BasketItems/{}",
+      "value": "basket_item_id",
+      "kind": "resource_id",
+      "source_field": "data.id",
+      "target": "path:id",
+      "relation": "confirmed",
+      "evidence": "same BasketItemModel"
+    },
+    {
+      "from": "EP139",
+      "from_key": "POST /rest/user/login",
+      "to": "EP015",
       "to_key": "GET /api/Cards",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP014",
+      "to": "EP016",
       "to_key": "POST /api/Cards",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP015",
+      "to": "EP017",
       "to_key": "GET /api/Cards/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP014",
+      "from": "EP016",
       "from_key": "POST /api/Cards",
-      "to": "EP015",
+      "to": "EP017",
       "to_key": "GET /api/Cards/{}",
       "value": "card_id",
       "kind": "resource_id",
@@ -268,33 +268,33 @@
       "evidence": "CardModel.findOne({id, UserId})"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP016",
+      "to": "EP018",
       "to_key": "PUT /api/Cards/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP017",
+      "to": "EP019",
       "to_key": "DELETE /api/Cards/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP014",
+      "from": "EP016",
       "from_key": "POST /api/Cards",
-      "to": "EP017",
+      "to": "EP019",
       "to_key": "DELETE /api/Cards/{}",
       "value": "card_id",
       "kind": "resource_id",
@@ -304,117 +304,117 @@
       "evidence": "CardModel.destroy({id, UserId})"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP019",
+      "to": "EP021",
       "to_key": "POST /api/Challenges",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP020",
+      "to": "EP022",
       "to_key": "GET /api/Challenges/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP021",
+      "to": "EP023",
       "to_key": "PUT /api/Challenges/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP022",
+      "to": "EP024",
       "to_key": "DELETE /api/Challenges/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP023",
+      "to": "EP025",
       "to_key": "GET /api/Complaints",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP024",
+      "to": "EP026",
       "to_key": "POST /api/Complaints",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP025",
+      "to": "EP027",
       "to_key": "GET /api/Complaints/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP026",
+      "to": "EP028",
       "to_key": "PUT /api/Complaints/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP027",
+      "to": "EP029",
       "to_key": "DELETE /api/Complaints/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP028",
+      "from": "EP030",
       "from_key": "GET /api/Deliverys",
-      "to": "EP029",
+      "to": "EP031",
       "to_key": "GET /api/Deliverys/{}",
       "value": "delivery_method_id",
       "kind": "resource_id",
@@ -424,669 +424,693 @@
       "evidence": "DeliveryModel.findOne({id})"
     },
     {
-      "from": "EP098",
+      "from": "EP103",
       "from_key": "GET /rest/captcha",
-      "to": "EP031",
+      "to": "EP033",
       "to_key": "POST /api/Feedbacks",
       "value": "captcha_id",
       "kind": "body_value",
       "source_field": "captchaId",
       "target": "body:captchaId",
       "relation": "confirmed",
-      "evidence": "verifyCaptcha looks up CaptchaModel by req.body.captchaId created by the captcha endpoint"
+      "evidence": "verifyCaptcha looks up CaptchaModel by req.body.captchaId"
     },
     {
-      "from": "EP098",
+      "from": "EP103",
       "from_key": "GET /rest/captcha",
-      "to": "EP031",
+      "to": "EP033",
       "to_key": "POST /api/Feedbacks",
       "value": "captcha_answer",
       "kind": "body_value",
       "source_field": "answer",
       "target": "body:captcha",
       "relation": "confirmed",
-      "evidence": "verifyCaptcha compares req.body.captcha with the stored answer"
+      "evidence": "verifyCaptcha compares req.body.captcha with the stored answer, which the captcha endpoint returns"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP032",
+      "to": "EP034",
       "to_key": "GET /api/Feedbacks/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP031",
+      "from": "EP033",
       "from_key": "POST /api/Feedbacks",
-      "to": "EP032",
+      "to": "EP034",
       "to_key": "GET /api/Feedbacks/{}",
       "value": "feedback_id",
       "kind": "resource_id",
       "source_field": "data.id",
       "target": "path:id",
-      "relation": "inferred",
-      "evidence": "read loads FeedbackModel by primary key"
+      "relation": "confirmed",
+      "evidence": "same FeedbackModel"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP033",
+      "to": "EP035",
       "to_key": "PUT /api/Feedbacks/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP034",
+      "to": "EP036",
       "to_key": "DELETE /api/Feedbacks/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP031",
+      "from": "EP033",
       "from_key": "POST /api/Feedbacks",
-      "to": "EP034",
+      "to": "EP036",
       "to_key": "DELETE /api/Feedbacks/{}",
       "value": "feedback_id",
       "kind": "resource_id",
       "source_field": "data.id",
       "target": "path:id",
-      "relation": "inferred",
-      "evidence": "deletes FeedbackModel by primary key"
+      "relation": "confirmed",
+      "evidence": "same FeedbackModel"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP036",
+      "to": "EP038",
       "to_key": "POST /api/Hints",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP037",
+      "to": "EP039",
       "to_key": "GET /api/Hints/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP035",
+      "from": "EP037",
       "from_key": "GET /api/Hints",
-      "to": "EP038",
+      "to": "EP040",
       "to_key": "PUT /api/Hints/{}",
       "value": "hint_id",
       "kind": "resource_id",
       "source_field": "data[].id",
       "target": "path:id",
-      "relation": "inferred",
-      "evidence": "updates HintModel by primary key"
+      "relation": "confirmed",
+      "evidence": "same HintModel"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP039",
+      "to": "EP041",
       "to_key": "DELETE /api/Hints/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP040",
+      "to": "EP042",
       "to_key": "GET /api/PrivacyRequests",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP041",
+      "to": "EP043",
       "to_key": "POST /api/PrivacyRequests",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP042",
+      "to": "EP044",
       "to_key": "GET /api/PrivacyRequests/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP043",
+      "to": "EP045",
       "to_key": "PUT /api/PrivacyRequests/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP044",
+      "to": "EP046",
       "to_key": "DELETE /api/PrivacyRequests/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP046",
+      "to": "EP048",
       "to_key": "POST /api/Products",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP045",
+      "from": "EP047",
       "from_key": "GET /api/Products",
-      "to": "EP047",
+      "to": "EP049",
       "to_key": "GET /api/Products/{}",
       "value": "product_id",
       "kind": "resource_id",
       "source_field": "data[].id",
       "target": "path:id",
-      "relation": "inferred",
-      "evidence": "list returns Product rows; read loads ProductModel by primary key"
+      "relation": "confirmed",
+      "evidence": "same ProductModel"
     },
     {
-      "from": "EP045",
+      "from": "EP047",
       "from_key": "GET /api/Products",
-      "to": "EP048",
+      "to": "EP050",
       "to_key": "PUT /api/Products/{}",
       "value": "product_id",
       "kind": "resource_id",
       "source_field": "data[].id",
       "target": "path:id",
-      "relation": "inferred",
-      "evidence": "updates the ProductModel row with this primary key"
+      "relation": "confirmed",
+      "evidence": "same ProductModel"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP049",
+      "to": "EP051",
       "to_key": "DELETE /api/Products/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP051",
+      "to": "EP053",
       "to_key": "POST /api/Quantitys",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP052",
+      "to": "EP054",
       "to_key": "GET /api/Quantitys/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP052",
+      "from_key": "GET /api/Quantitys",
+      "to": "EP054",
+      "to_key": "GET /api/Quantitys/{}",
+      "value": "quantity_id",
+      "kind": "resource_id",
+      "source_field": "data[].id",
+      "target": "path:id",
+      "relation": "confirmed",
+      "evidence": "same QuantityModel"
+    },
+    {
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP053",
+      "to": "EP055",
       "to_key": "PUT /api/Quantitys/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP052",
+      "from_key": "GET /api/Quantitys",
+      "to": "EP055",
+      "to_key": "PUT /api/Quantitys/{}",
+      "value": "quantity_id",
+      "kind": "resource_id",
+      "source_field": "data[].id",
+      "target": "path:id",
+      "relation": "confirmed",
+      "evidence": "same QuantityModel"
+    },
+    {
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP054",
+      "to": "EP056",
       "to_key": "DELETE /api/Quantitys/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP056",
+      "to": "EP058",
       "to_key": "POST /api/Recycles",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP004",
-      "from_key": "POST /api/Addresss",
-      "to": "EP056",
-      "to_key": "POST /api/Recycles",
-      "value": "address_id",
-      "kind": "body_value",
-      "source_field": "data.id",
-      "target": "body:AddressId",
-      "relation": "inferred",
-      "evidence": "Recycle.AddressId references Address"
-    },
-    {
-      "from": "EP056",
+      "from": "EP058",
       "from_key": "POST /api/Recycles",
-      "to": "EP057",
+      "to": "EP059",
       "to_key": "GET /api/Recycles/{}",
       "value": "recycle_id",
       "kind": "resource_id",
       "source_field": "data.id",
       "target": "path:id",
       "relation": "confirmed",
-      "evidence": "getRecycleItem queries RecycleModel by id"
+      "evidence": "same RecycleModel"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP058",
+      "to": "EP060",
       "to_key": "PUT /api/Recycles/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP059",
+      "to": "EP061",
       "to_key": "DELETE /api/Recycles/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP060",
+      "to": "EP062",
       "to_key": "GET /api/SecurityAnswers",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP065",
+      "from": "EP073",
+      "from_key": "POST /api/Users",
+      "to": "EP063",
+      "to_key": "POST /api/SecurityAnswers",
+      "value": "new_user_id",
+      "kind": "body_value",
+      "source_field": "data.id",
+      "target": "body:UserId",
+      "relation": "confirmed",
+      "evidence": "SecurityAnswer.UserId references User.id"
+    },
+    {
+      "from": "EP067",
       "from_key": "GET /api/SecurityQuestions",
-      "to": "EP061",
+      "to": "EP063",
       "to_key": "POST /api/SecurityAnswers",
       "value": "security_question_id",
       "kind": "body_value",
       "source_field": "data[].id",
       "target": "body:SecurityQuestionId",
-      "relation": "inferred",
-      "evidence": "SecurityAnswer.SecurityQuestionId references SecurityQuestion"
+      "relation": "confirmed",
+      "evidence": "SecurityAnswer.SecurityQuestionId references SecurityQuestion.id"
     },
     {
-      "from": "EP071",
-      "from_key": "POST /api/Users",
-      "to": "EP061",
-      "to_key": "POST /api/SecurityAnswers",
-      "value": "user_id",
-      "kind": "body_value",
-      "source_field": "data.id",
-      "target": "body:UserId",
-      "relation": "inferred",
-      "evidence": "SecurityAnswer.UserId references User"
-    },
-    {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP062",
+      "to": "EP064",
       "to_key": "GET /api/SecurityAnswers/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP063",
+      "to": "EP065",
       "to_key": "PUT /api/SecurityAnswers/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP064",
+      "to": "EP066",
       "to_key": "DELETE /api/SecurityAnswers/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP066",
+      "to": "EP068",
       "to_key": "POST /api/SecurityQuestions",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP067",
+      "to": "EP069",
       "to_key": "GET /api/SecurityQuestions/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP068",
+      "to": "EP070",
       "to_key": "PUT /api/SecurityQuestions/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP069",
+      "to": "EP071",
       "to_key": "DELETE /api/SecurityQuestions/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP070",
+      "to": "EP072",
       "to_key": "GET /api/Users",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP072",
+      "to": "EP074",
       "to_key": "GET /api/Users/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP071",
+      "from": "EP073",
       "from_key": "POST /api/Users",
-      "to": "EP072",
+      "to": "EP074",
       "to_key": "GET /api/Users/{}",
       "value": "user_id",
       "kind": "resource_id",
       "source_field": "data.id",
       "target": "path:id",
-      "relation": "inferred",
-      "evidence": "finale read of the same UserModel by primary key; POST /api/Users returns the created instance"
+      "relation": "confirmed",
+      "evidence": "both endpoints are generated for the same UserModel"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP073",
+      "to": "EP075",
       "to_key": "PUT /api/Users/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP074",
+      "to": "EP076",
       "to_key": "DELETE /api/Users/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP075",
+      "to": "EP077",
       "to_key": "POST /b2b/v2/orders",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP076",
+      "to": "EP078",
       "to_key": "GET /dataerasure",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "cookie:token",
-      "relation": "inferred",
-      "evidence": "authentication scheme TokenCookie"
+      "relation": "confirmed",
+      "evidence": "authentication scheme JWTCookie"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP077",
+      "to": "EP079",
       "to_key": "POST /dataerasure",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "cookie:token",
-      "relation": "inferred",
-      "evidence": "authentication scheme TokenCookie"
+      "relation": "confirmed",
+      "evidence": "authentication scheme JWTCookie"
     },
     {
-      "from": "EP134",
+      "from": "EP083",
+      "from_key": "GET /ftp",
+      "to": "EP085",
+      "to_key": "GET /ftp/{}",
+      "value": "ftp_file_name",
+      "kind": "resource_id",
+      "source_field": null,
+      "target": "path:file",
+      "relation": "inferred",
+      "evidence": "names come from the /ftp directory listing (HTML)"
+    },
+    {
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP083",
+      "to": "EP088",
       "to_key": "GET /profile",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "cookie:token",
-      "relation": "inferred",
-      "evidence": "authentication scheme TokenCookie"
+      "relation": "confirmed",
+      "evidence": "authentication scheme JWTCookie"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP084",
+      "to": "EP089",
       "to_key": "POST /profile",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "cookie:token",
-      "relation": "inferred",
-      "evidence": "authentication scheme TokenCookie"
+      "relation": "confirmed",
+      "evidence": "authentication scheme JWTCookie"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP085",
+      "to": "EP090",
       "to_key": "POST /profile/image/file",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "cookie:token",
-      "relation": "inferred",
-      "evidence": "authentication scheme TokenCookie"
+      "relation": "confirmed",
+      "evidence": "authentication scheme JWTCookie"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP086",
+      "to": "EP091",
       "to_key": "POST /profile/image/url",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "cookie:token",
-      "relation": "inferred",
-      "evidence": "authentication scheme TokenCookie"
+      "relation": "confirmed",
+      "evidence": "authentication scheme JWTCookie"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP089",
+      "to": "EP094",
       "to_key": "POST /rest/2fa/disable",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP090",
+      "to": "EP095",
       "to_key": "POST /rest/2fa/setup",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP091",
+      "from": "EP096",
       "from_key": "GET /rest/2fa/status",
-      "to": "EP090",
+      "to": "EP095",
       "to_key": "POST /rest/2fa/setup",
       "value": "setup_token",
       "kind": "body_value",
       "source_field": "setupToken",
       "target": "body:setupToken",
       "relation": "confirmed",
-      "evidence": "status returns the setup token used by setup"
+      "evidence": "setup verifies the token issued by status"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP091",
+      "to": "EP096",
       "to_key": "GET /rest/2fa/status",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP092",
+      "to": "EP097",
       "to_key": "POST /rest/2fa/verify",
       "value": "data.tmpToken",
       "kind": "auth_token",
@@ -1096,105 +1120,105 @@
       "evidence": "authentication scheme TotpTmpToken"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP092",
-      "to_key": "POST /rest/2fa/verify",
-      "value": "tmp_token",
-      "kind": "body_value",
-      "source_field": "data.tmpToken",
-      "target": "body:tmpToken",
-      "relation": "confirmed",
-      "evidence": "login returns tmpToken for users with TOTP"
-    },
-    {
-      "from": "EP134",
-      "from_key": "POST /rest/user/login",
-      "to": "EP095",
+      "to": "EP100",
       "to_key": "GET /rest/basket/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP095",
+      "to": "EP100",
       "to_key": "GET /rest/basket/{}",
       "value": "basket_id",
       "kind": "resource_id",
       "source_field": "authentication.bid",
       "target": "path:id",
       "relation": "confirmed",
-      "evidence": "login returns the user's basket id; retrieveBasket loads BasketModel by id"
+      "evidence": "login returns bid = Basket.id; handler runs BasketModel.findOne({id})"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP096",
+      "to": "EP101",
       "to_key": "POST /rest/basket/{}/checkout",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP096",
+      "to": "EP101",
       "to_key": "POST /rest/basket/{}/checkout",
       "value": "basket_id",
       "kind": "resource_id",
       "source_field": "authentication.bid",
       "target": "path:id",
       "relation": "confirmed",
-      "evidence": "placeOrder loads BasketModel by id"
+      "evidence": "login returns the basket id used by BasketModel.findOne({id})"
     },
     {
-      "from": "EP028",
+      "from": "EP030",
       "from_key": "GET /api/Deliverys",
-      "to": "EP096",
+      "to": "EP101",
       "to_key": "POST /rest/basket/{}/checkout",
       "value": "delivery_method_id",
       "kind": "body_value",
       "source_field": "data[].id",
       "target": "body:orderDetails.deliveryMethodId",
       "relation": "confirmed",
-      "evidence": "placeOrder loads DeliveryModel by deliveryMethodId (order.ts:124)"
+      "evidence": "DeliveryModel.findOne({id: deliveryMethodId})"
     },
     {
-      "from": "EP004",
+      "from": "EP006",
       "from_key": "POST /api/Addresss",
-      "to": "EP096",
+      "to": "EP101",
       "to_key": "POST /rest/basket/{}/checkout",
       "value": "address_id",
       "kind": "body_value",
       "source_field": "data.id",
       "target": "body:orderDetails.addressId",
       "relation": "inferred",
-      "evidence": "stored as addressId on the order"
+      "evidence": "stored as addressId on the order; not validated"
     },
     {
-      "from": "EP134",
+      "from": "EP016",
+      "from_key": "POST /api/Cards",
+      "to": "EP101",
+      "to_key": "POST /rest/basket/{}/checkout",
+      "value": "payment_id",
+      "kind": "body_value",
+      "source_field": "data.id",
+      "target": "body:orderDetails.paymentId",
+      "relation": "inferred",
+      "evidence": "paymentId is stored; 'wallet' selects wallet payment"
+    },
+    {
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP097",
+      "to": "EP102",
       "to_key": "PUT /rest/basket/{}/coupon/{}",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP097",
+      "to": "EP102",
       "to_key": "PUT /rest/basket/{}/coupon/{}",
       "value": "basket_id",
       "kind": "resource_id",
@@ -1204,418 +1228,70 @@
       "evidence": "BasketModel.findByPk(id)"
     },
     {
-      "from": "EP101",
+      "from": "EP106",
       "from_key": "GET /rest/continue-code-findIt",
-      "to": "EP102",
+      "to": "EP107",
       "to_key": "PUT /rest/continue-code-findIt/apply/{}",
-      "value": "continue_code_find_it",
+      "value": "continue_code_findit",
       "kind": "resource_id",
       "source_field": "continueCode",
       "target": "path:continueCode",
       "relation": "confirmed",
-      "evidence": "decodes the hashid produced by continueCodeFindIt"
+      "evidence": "same salt as the generator"
     },
     {
-      "from": "EP103",
+      "from": "EP108",
       "from_key": "GET /rest/continue-code-fixIt",
-      "to": "EP104",
+      "to": "EP109",
       "to_key": "PUT /rest/continue-code-fixIt/apply/{}",
-      "value": "continue_code_fix_it",
+      "value": "continue_code_fixit",
       "kind": "resource_id",
       "source_field": "continueCode",
       "target": "path:continueCode",
       "relation": "confirmed",
-      "evidence": "decodes the hashid produced by continueCodeFixIt"
+      "evidence": "same salt as the generator"
     },
     {
-      "from": "EP100",
+      "from": "EP105",
       "from_key": "GET /rest/continue-code",
-      "to": "EP105",
+      "to": "EP110",
       "to_key": "PUT /rest/continue-code/apply/{}",
       "value": "continue_code",
       "kind": "resource_id",
       "source_field": "continueCode",
       "target": "path:continueCode",
       "relation": "confirmed",
-      "evidence": "restoreProgress decodes the hashid produced by continueCode"
+      "evidence": "decoded with the same salt/alphabet as the generator"
     },
     {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
-      "to": "EP107",
+      "to": "EP112",
       "to_key": "GET /rest/deluxe-membership",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
-      "from_key": "POST /rest/user/login",
-      "to": "EP108",
-      "to_key": "POST /rest/deluxe-membership",
-      "value": "authentication.token",
-      "kind": "auth_token",
-      "source_field": "authentication.token",
-      "target": "header:Authorization",
-      "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
-    },
-    {
-      "from": "EP014",
-      "from_key": "POST /api/Cards",
-      "to": "EP108",
-      "to_key": "POST /rest/deluxe-membership",
-      "value": "card_id",
-      "kind": "body_value",
-      "source_field": "data.id",
-      "target": "body:paymentId",
-      "relation": "confirmed",
-      "evidence": "CardModel.findOne({id: paymentId, UserId}) when paymentMode is card"
-    },
-    {
-      "from": "EP134",
-      "from_key": "POST /rest/user/login",
-      "to": "EP109",
-      "to_key": "GET /rest/image-captcha",
-      "value": "authentication.token",
-      "kind": "auth_token",
-      "source_field": "authentication.token",
-      "target": "header:Authorization",
-      "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
-    },
-    {
-      "from": "EP134",
-      "from_key": "POST /rest/user/login",
-      "to": "EP112",
-      "to_key": "POST /rest/memories",
-      "value": "authentication.token",
-      "kind": "auth_token",
-      "source_field": "authentication.token",
-      "target": "header:Authorization",
-      "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
-    },
-    {
-      "from": "EP134",
+      "from": "EP139",
       "from_key": "POST /rest/user/login",
       "to": "EP113",
-      "to_key": "GET /rest/order-history",
+      "to_key": "POST /rest/deluxe-membership",
       "value": "authentication.token",
       "kind": "auth_token",
       "source_field": "authentication.token",
       "target": "header:Authorization",
       "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP134",
-      "from_key": "POST /rest/user/login",
-      "to": "EP114",
-      "to_key": "GET /rest/order-history/orders",
-      "value": "authentication.token",
-      "kind": "auth_token",
-      "source_field": "authentication.token",
-      "target": "header:Authorization",
-      "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
-    },
-    {
-      "from": "EP134",
-      "from_key": "POST /rest/user/login",
-      "to": "EP115",
-      "to_key": "PUT /rest/order-history/{}/delivery-status",
-      "value": "authentication.token",
-      "kind": "auth_token",
-      "source_field": "authentication.token",
-      "target": "header:Authorization",
-      "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
-    },
-    {
-      "from": "EP114",
-      "from_key": "GET /rest/order-history/orders",
-      "to": "EP115",
-      "to_key": "PUT /rest/order-history/{}/delivery-status",
-      "value": "order_id",
-      "kind": "resource_id",
-      "source_field": "data[]._id",
-      "target": "path:id",
-      "relation": "confirmed",
-      "evidence": "ordersCollection.update({_id: id})"
-    },
-    {
-      "from": "EP134",
-      "from_key": "POST /rest/user/login",
-      "to": "EP116",
-      "to_key": "GET /rest/passkey/credentials",
-      "value": "authentication.token",
-      "kind": "auth_token",
-      "source_field": "authentication.token",
-      "target": "header:Authorization",
-      "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
-    },
-    {
-      "from": "EP134",
-      "from_key": "POST /rest/user/login",
-      "to": "EP117",
-      "to_key": "DELETE /rest/passkey/credentials/{}",
-      "value": "authentication.token",
-      "kind": "auth_token",
-      "source_field": "authentication.token",
-      "target": "header:Authorization",
-      "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
-    },
-    {
-      "from": "EP116",
-      "from_key": "GET /rest/passkey/credentials",
-      "to": "EP117",
-      "to_key": "DELETE /rest/passkey/credentials/{}",
-      "value": "credential_id",
-      "kind": "resource_id",
-      "source_field": "id",
-      "target": "path:id",
-      "relation": "inferred",
-      "evidence": "deleteCredential removes a stored passkey by id"
-    },
-    {
-      "from": "EP118",
-      "from_key": "POST /rest/passkey/login-options",
-      "to": "EP119",
-      "to_key": "POST /rest/passkey/login-verify",
-      "value": "authToken",
-      "kind": "auth_token",
-      "source_field": "authToken",
-      "target": "body:authToken",
-      "relation": "confirmed",
-      "evidence": "authentication scheme PasskeyCeremonyToken"
-    },
-    {
-      "from": "EP118",
-      "from_key": "POST /rest/passkey/login-options",
-      "to": "EP119",
-      "to_key": "POST /rest/passkey/login-verify",
-      "value": "auth_token",
-      "kind": "body_value",
-      "source_field": "authToken",
-      "target": "body:authToken",
-      "relation": "confirmed",
-      "evidence": "verifyCeremonyToken checks the token issued by login-options"
-    },
-    {
-      "from": "EP134",
-      "from_key": "POST /rest/user/login",
-      "to": "EP120",
-      "to_key": "GET /rest/passkey/register-options",
-      "value": "authentication.token",
-      "kind": "auth_token",
-      "source_field": "authentication.token",
-      "target": "header:Authorization",
-      "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
-    },
-    {
-      "from": "EP134",
-      "from_key": "POST /rest/user/login",
-      "to": "EP121",
-      "to_key": "POST /rest/passkey/register-verify",
-      "value": "authentication.token",
-      "kind": "auth_token",
-      "source_field": "authentication.token",
-      "target": "header:Authorization",
-      "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
-    },
-    {
-      "from": "EP120",
-      "from_key": "GET /rest/passkey/register-options",
-      "to": "EP121",
-      "to_key": "POST /rest/passkey/register-verify",
-      "value": "reg_token",
-      "kind": "body_value",
-      "source_field": "regToken",
-      "target": "body:regToken",
-      "relation": "confirmed",
-      "evidence": "register-verify checks the ceremony token issued by register-options"
-    },
-    {
-      "from": "EP134",
-      "from_key": "POST /rest/user/login",
-      "to": "EP122",
-      "to_key": "POST /rest/products/reviews",
-      "value": "authentication.token",
-      "kind": "auth_token",
-      "source_field": "authentication.token",
-      "target": "header:Authorization",
-      "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
-    },
-    {
-      "from": "EP125",
-      "from_key": "GET /rest/products/{}/reviews",
-      "to": "EP122",
-      "to_key": "POST /rest/products/reviews",
-      "value": "review_id",
-      "kind": "resource_id",
-      "source_field": "data[]._id",
-      "target": "body:id",
-      "relation": "confirmed",
-      "evidence": "reviewsCollection.findOne({_id: id})"
-    },
-    {
-      "from": "EP134",
-      "from_key": "POST /rest/user/login",
-      "to": "EP123",
-      "to_key": "PATCH /rest/products/reviews",
-      "value": "authentication.token",
-      "kind": "auth_token",
-      "source_field": "authentication.token",
-      "target": "header:Authorization",
-      "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
-    },
-    {
-      "from": "EP125",
-      "from_key": "GET /rest/products/{}/reviews",
-      "to": "EP123",
-      "to_key": "PATCH /rest/products/reviews",
-      "value": "review_id",
-      "kind": "resource_id",
-      "source_field": "data[]._id",
-      "target": "body:id",
-      "relation": "confirmed",
-      "evidence": "update filters reviewsCollection by _id = body.id"
-    },
-    {
-      "from": "EP045",
-      "from_key": "GET /api/Products",
-      "to": "EP125",
-      "to_key": "GET /rest/products/{}/reviews",
-      "value": "product_id",
-      "kind": "resource_id",
-      "source_field": "data[].id",
-      "target": "path:id",
-      "relation": "inferred",
-      "evidence": "reviews are keyed by product id"
-    },
-    {
-      "from": "EP045",
-      "from_key": "GET /api/Products",
-      "to": "EP126",
-      "to_key": "PUT /rest/products/{}/reviews",
-      "value": "product_id",
-      "kind": "resource_id",
-      "source_field": "data[].id",
-      "target": "path:id",
-      "relation": "inferred",
-      "evidence": "stored as review.product"
-    },
-    {
-      "from": "EP134",
-      "from_key": "POST /rest/user/login",
-      "to": "EP128",
-      "to_key": "GET /rest/saveLoginIp",
-      "value": "authentication.token",
-      "kind": "auth_token",
-      "source_field": "authentication.token",
-      "target": "header:Authorization",
-      "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
-    },
-    {
-      "from": "EP096",
-      "from_key": "POST /rest/basket/{}/checkout",
-      "to": "EP130",
-      "to_key": "GET /rest/track-order/{}",
-      "value": "order_id",
-      "kind": "resource_id",
-      "source_field": "orderConfirmation",
-      "target": "path:id",
-      "relation": "inferred",
-      "evidence": "ordersCollection looked up by orderId"
-    },
-    {
-      "from": "EP134",
-      "from_key": "POST /rest/user/login",
-      "to": "EP131",
-      "to_key": "GET /rest/user/authentication-details",
-      "value": "authentication.token",
-      "kind": "auth_token",
-      "source_field": "authentication.token",
-      "target": "header:Authorization",
-      "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
-    },
-    {
-      "from": "EP134",
-      "from_key": "POST /rest/user/login",
-      "to": "EP132",
-      "to_key": "GET /rest/user/change-password",
-      "value": "authentication.token",
-      "kind": "auth_token",
-      "source_field": "authentication.token",
-      "target": "header:Authorization",
-      "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
-    },
-    {
-      "from": "EP134",
-      "from_key": "POST /rest/user/login",
-      "to": "EP133",
-      "to_key": "POST /rest/user/data-export",
-      "value": "authentication.token",
-      "kind": "auth_token",
-      "source_field": "authentication.token",
-      "target": "header:Authorization",
-      "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
-    },
-    {
-      "from": "EP109",
-      "from_key": "GET /rest/image-captcha",
-      "to": "EP133",
-      "to_key": "POST /rest/user/data-export",
-      "value": "image_captcha_answer",
-      "kind": "body_value",
-      "source_field": null,
-      "target": "body:answer",
-      "relation": "inferred",
-      "evidence": "verifyImageCaptcha compares req.body.answer with the stored image captcha answer (answer not exposed by the API; must be solved from the image)"
-    },
-    {
-      "from": "EP134",
-      "from_key": "POST /rest/user/login",
-      "to": "EP138",
-      "to_key": "GET /rest/wallet/balance",
-      "value": "authentication.token",
-      "kind": "auth_token",
-      "source_field": "authentication.token",
-      "target": "header:Authorization",
-      "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
-    },
-    {
-      "from": "EP134",
-      "from_key": "POST /rest/user/login",
-      "to": "EP139",
-      "to_key": "PUT /rest/wallet/balance",
-      "value": "authentication.token",
-      "kind": "auth_token",
-      "source_field": "authentication.token",
-      "target": "header:Authorization",
-      "relation": "confirmed",
-      "evidence": "authentication scheme BearerJWT"
-    },
-    {
-      "from": "EP014",
+      "from": "EP016",
       "from_key": "POST /api/Cards",
-      "to": "EP139",
-      "to_key": "PUT /rest/wallet/balance",
+      "to": "EP113",
+      "to_key": "POST /rest/deluxe-membership",
       "value": "card_id",
       "kind": "body_value",
       "source_field": "data.id",
@@ -1624,52 +1300,340 @@
       "evidence": "CardModel.findOne({id: paymentId, UserId})"
     },
     {
-      "from": "EP018",
-      "from_key": "GET /api/Challenges",
-      "to": "EP146",
-      "to_key": "POST /snippets/fixes",
-      "value": "challenge_key",
-      "kind": "body_value",
-      "source_field": "data[].key",
-      "target": "body:key",
-      "relation": "inferred",
-      "evidence": "matched against Challenge.key"
+      "from": "EP139",
+      "from_key": "POST /rest/user/login",
+      "to": "EP114",
+      "to_key": "GET /rest/image-captcha",
+      "value": "authentication.token",
+      "kind": "auth_token",
+      "source_field": "authentication.token",
+      "target": "header:Authorization",
+      "relation": "confirmed",
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP018",
-      "from_key": "GET /api/Challenges",
-      "to": "EP147",
-      "to_key": "GET /snippets/fixes/{}",
-      "value": "challenge_key",
+      "from": "EP139",
+      "from_key": "POST /rest/user/login",
+      "to": "EP117",
+      "to_key": "POST /rest/memories",
+      "value": "authentication.token",
+      "kind": "auth_token",
+      "source_field": "authentication.token",
+      "target": "header:Authorization",
+      "relation": "confirmed",
+      "evidence": "authentication scheme JWTBearer"
+    },
+    {
+      "from": "EP139",
+      "from_key": "POST /rest/user/login",
+      "to": "EP118",
+      "to_key": "GET /rest/order-history",
+      "value": "authentication.token",
+      "kind": "auth_token",
+      "source_field": "authentication.token",
+      "target": "header:Authorization",
+      "relation": "confirmed",
+      "evidence": "authentication scheme JWTBearer"
+    },
+    {
+      "from": "EP139",
+      "from_key": "POST /rest/user/login",
+      "to": "EP119",
+      "to_key": "GET /rest/order-history/orders",
+      "value": "authentication.token",
+      "kind": "auth_token",
+      "source_field": "authentication.token",
+      "target": "header:Authorization",
+      "relation": "confirmed",
+      "evidence": "authentication scheme JWTBearer"
+    },
+    {
+      "from": "EP139",
+      "from_key": "POST /rest/user/login",
+      "to": "EP120",
+      "to_key": "PUT /rest/order-history/{}/delivery-status",
+      "value": "authentication.token",
+      "kind": "auth_token",
+      "source_field": "authentication.token",
+      "target": "header:Authorization",
+      "relation": "confirmed",
+      "evidence": "authentication scheme JWTBearer"
+    },
+    {
+      "from": "EP119",
+      "from_key": "GET /rest/order-history/orders",
+      "to": "EP120",
+      "to_key": "PUT /rest/order-history/{}/delivery-status",
+      "value": "order_doc_id",
       "kind": "resource_id",
-      "source_field": "data[].key",
-      "target": "path:key",
+      "source_field": "data[]._id",
+      "target": "path:id",
       "relation": "inferred",
-      "evidence": "readFixes(key) matches Challenge.key values"
+      "evidence": "ordersCollection.update({_id: req.params.id})"
     },
     {
-      "from": "EP018",
-      "from_key": "GET /api/Challenges",
-      "to": "EP148",
-      "to_key": "POST /snippets/verdict",
-      "value": "challenge_key",
-      "kind": "body_value",
-      "source_field": "data[].key",
-      "target": "body:key",
-      "relation": "inferred",
-      "evidence": "matched against Challenge.key"
+      "from": "EP139",
+      "from_key": "POST /rest/user/login",
+      "to": "EP121",
+      "to_key": "GET /rest/passkey/credentials",
+      "value": "authentication.token",
+      "kind": "auth_token",
+      "source_field": "authentication.token",
+      "target": "header:Authorization",
+      "relation": "confirmed",
+      "evidence": "authentication scheme JWTBearer"
     },
     {
-      "from": "EP018",
-      "from_key": "GET /api/Challenges",
-      "to": "EP149",
-      "to_key": "GET /snippets/{}",
-      "value": "challenge_key",
+      "from": "EP139",
+      "from_key": "POST /rest/user/login",
+      "to": "EP122",
+      "to_key": "DELETE /rest/passkey/credentials/{}",
+      "value": "authentication.token",
+      "kind": "auth_token",
+      "source_field": "authentication.token",
+      "target": "header:Authorization",
+      "relation": "confirmed",
+      "evidence": "authentication scheme JWTBearer"
+    },
+    {
+      "from": "EP121",
+      "from_key": "GET /rest/passkey/credentials",
+      "to": "EP122",
+      "to_key": "DELETE /rest/passkey/credentials/{}",
+      "value": "credential_id",
       "kind": "resource_id",
-      "source_field": "data[].key",
-      "target": "path:challenge",
+      "source_field": "credentials[].id",
+      "target": "path:id",
       "relation": "inferred",
-      "evidence": "retrieveCodeSnippet(key) matches Challenge.key values"
+      "evidence": "destroy({id, UserId}) on PasskeyModel; list returns the same model's rows"
+    },
+    {
+      "from": "EP123",
+      "from_key": "POST /rest/passkey/login-options",
+      "to": "EP124",
+      "to_key": "POST /rest/passkey/login-verify",
+      "value": "auth_token",
+      "kind": "body_value",
+      "source_field": "authToken",
+      "target": "body:authToken",
+      "relation": "confirmed",
+      "evidence": "login-verify verifies the token signed by login-options"
+    },
+    {
+      "from": "EP139",
+      "from_key": "POST /rest/user/login",
+      "to": "EP125",
+      "to_key": "GET /rest/passkey/register-options",
+      "value": "authentication.token",
+      "kind": "auth_token",
+      "source_field": "authentication.token",
+      "target": "header:Authorization",
+      "relation": "confirmed",
+      "evidence": "authentication scheme JWTBearer"
+    },
+    {
+      "from": "EP139",
+      "from_key": "POST /rest/user/login",
+      "to": "EP126",
+      "to_key": "POST /rest/passkey/register-verify",
+      "value": "authentication.token",
+      "kind": "auth_token",
+      "source_field": "authentication.token",
+      "target": "header:Authorization",
+      "relation": "confirmed",
+      "evidence": "authentication scheme JWTBearer"
+    },
+    {
+      "from": "EP125",
+      "from_key": "GET /rest/passkey/register-options",
+      "to": "EP126",
+      "to_key": "POST /rest/passkey/register-verify",
+      "value": "reg_token",
+      "kind": "body_value",
+      "source_field": "regToken",
+      "target": "body:regToken",
+      "relation": "confirmed",
+      "evidence": "register-verify verifies the token signed by register-options"
+    },
+    {
+      "from": "EP139",
+      "from_key": "POST /rest/user/login",
+      "to": "EP127",
+      "to_key": "POST /rest/products/reviews",
+      "value": "authentication.token",
+      "kind": "auth_token",
+      "source_field": "authentication.token",
+      "target": "header:Authorization",
+      "relation": "confirmed",
+      "evidence": "authentication scheme JWTBearer"
+    },
+    {
+      "from": "EP130",
+      "from_key": "GET /rest/products/{}/reviews",
+      "to": "EP127",
+      "to_key": "POST /rest/products/reviews",
+      "value": "review_id",
+      "kind": "body_value",
+      "source_field": "data[]._id",
+      "target": "body:id",
+      "relation": "inferred",
+      "evidence": "findOne({_id: id}) on reviewsCollection"
+    },
+    {
+      "from": "EP139",
+      "from_key": "POST /rest/user/login",
+      "to": "EP128",
+      "to_key": "PATCH /rest/products/reviews",
+      "value": "authentication.token",
+      "kind": "auth_token",
+      "source_field": "authentication.token",
+      "target": "header:Authorization",
+      "relation": "confirmed",
+      "evidence": "authentication scheme JWTBearer"
+    },
+    {
+      "from": "EP130",
+      "from_key": "GET /rest/products/{}/reviews",
+      "to": "EP128",
+      "to_key": "PATCH /rest/products/reviews",
+      "value": "review_id",
+      "kind": "body_value",
+      "source_field": "data[]._id",
+      "target": "body:id",
+      "relation": "inferred",
+      "evidence": "update filters reviewsCollection on _id"
+    },
+    {
+      "from": "EP047",
+      "from_key": "GET /api/Products",
+      "to": "EP130",
+      "to_key": "GET /rest/products/{}/reviews",
+      "value": "product_id",
+      "kind": "resource_id",
+      "source_field": "data[].id",
+      "target": "path:id",
+      "relation": "confirmed",
+      "evidence": "reviews are keyed by product id"
+    },
+    {
+      "from": "EP047",
+      "from_key": "GET /api/Products",
+      "to": "EP131",
+      "to_key": "PUT /rest/products/{}/reviews",
+      "value": "product_id",
+      "kind": "resource_id",
+      "source_field": "data[].id",
+      "target": "path:id",
+      "relation": "confirmed",
+      "evidence": "review.product = req.params.id"
+    },
+    {
+      "from": "EP139",
+      "from_key": "POST /rest/user/login",
+      "to": "EP133",
+      "to_key": "GET /rest/saveLoginIp",
+      "value": "authentication.token",
+      "kind": "auth_token",
+      "source_field": "authentication.token",
+      "target": "header:Authorization",
+      "relation": "confirmed",
+      "evidence": "authentication scheme JWTBearer"
+    },
+    {
+      "from": "EP101",
+      "from_key": "POST /rest/basket/{}/checkout",
+      "to": "EP135",
+      "to_key": "GET /rest/track-order/{}",
+      "value": "order_id",
+      "kind": "resource_id",
+      "source_field": "orderConfirmation",
+      "target": "path:id",
+      "relation": "confirmed",
+      "evidence": "checkout stores orderId on the order; trackOrder queries orders by orderId"
+    },
+    {
+      "from": "EP139",
+      "from_key": "POST /rest/user/login",
+      "to": "EP136",
+      "to_key": "GET /rest/user/authentication-details",
+      "value": "authentication.token",
+      "kind": "auth_token",
+      "source_field": "authentication.token",
+      "target": "header:Authorization",
+      "relation": "confirmed",
+      "evidence": "authentication scheme JWTBearer"
+    },
+    {
+      "from": "EP139",
+      "from_key": "POST /rest/user/login",
+      "to": "EP137",
+      "to_key": "GET /rest/user/change-password",
+      "value": "authentication.token",
+      "kind": "auth_token",
+      "source_field": "authentication.token",
+      "target": "header:Authorization",
+      "relation": "confirmed",
+      "evidence": "authentication scheme JWTBearer"
+    },
+    {
+      "from": "EP139",
+      "from_key": "POST /rest/user/login",
+      "to": "EP138",
+      "to_key": "POST /rest/user/data-export",
+      "value": "authentication.token",
+      "kind": "auth_token",
+      "source_field": "authentication.token",
+      "target": "header:Authorization",
+      "relation": "confirmed",
+      "evidence": "authentication scheme JWTBearer"
+    },
+    {
+      "from": "EP114",
+      "from_key": "GET /rest/image-captcha",
+      "to": "EP138",
+      "to_key": "POST /rest/user/data-export",
+      "value": "image_captcha_answer",
+      "kind": "body_value",
+      "source_field": "answer",
+      "target": "body:answer",
+      "relation": "confirmed",
+      "evidence": "verifyImageCaptcha compares req.body.answer with the latest ImageCaptcha answer of the user, which the captcha endpoint returns"
+    },
+    {
+      "from": "EP139",
+      "from_key": "POST /rest/user/login",
+      "to": "EP143",
+      "to_key": "GET /rest/wallet/balance",
+      "value": "authentication.token",
+      "kind": "auth_token",
+      "source_field": "authentication.token",
+      "target": "header:Authorization",
+      "relation": "confirmed",
+      "evidence": "authentication scheme JWTBearer"
+    },
+    {
+      "from": "EP139",
+      "from_key": "POST /rest/user/login",
+      "to": "EP144",
+      "to_key": "PUT /rest/wallet/balance",
+      "value": "authentication.token",
+      "kind": "auth_token",
+      "source_field": "authentication.token",
+      "target": "header:Authorization",
+      "relation": "confirmed",
+      "evidence": "authentication scheme JWTBearer"
+    },
+    {
+      "from": "EP016",
+      "from_key": "POST /api/Cards",
+      "to": "EP144",
+      "to_key": "PUT /rest/wallet/balance",
+      "value": "card_id",
+      "kind": "body_value",
+      "source_field": "data.id",
+      "target": "body:paymentId",
+      "relation": "confirmed",
+      "evidence": "CardModel.findOne({id: paymentId, UserId})"
     }
   ],
   "resource_flows": [
@@ -1678,27 +1642,27 @@
       "id_field": "data.id",
       "operations": {
         "list": [
-          "EP003"
-        ],
-        "create": [
-          "EP004"
-        ],
-        "read": [
           "EP005"
         ],
-        "update": [
+        "create": [
           "EP006"
         ],
-        "delete": [
+        "read": [
           "EP007"
+        ],
+        "update": [
+          "EP008"
+        ],
+        "delete": [
+          "EP009"
         ]
       },
       "suggested_order": [
-        "EP004",
-        "EP005",
-        "EP003",
         "EP006",
-        "EP007"
+        "EP007",
+        "EP005",
+        "EP008",
+        "EP009"
       ]
     },
     {
@@ -1706,15 +1670,15 @@
       "id_field": null,
       "operations": {
         "utility": [
-          "EP093",
-          "EP094",
-          "EP106"
+          "EP098",
+          "EP099",
+          "EP111"
         ]
       },
       "suggested_order": [
-        "EP093",
-        "EP094",
-        "EP106"
+        "EP098",
+        "EP099",
+        "EP111"
       ]
     },
     {
@@ -1722,15 +1686,15 @@
       "id_field": null,
       "operations": {
         "read": [
-          "EP095"
+          "EP100"
         ],
         "update": [
-          "EP097"
+          "EP102"
         ]
       },
       "suggested_order": [
-        "EP095",
-        "EP097"
+        "EP100",
+        "EP102"
       ]
     },
     {
@@ -1738,27 +1702,27 @@
       "id_field": "data.id",
       "operations": {
         "list": [
-          "EP008"
-        ],
-        "create": [
-          "EP009"
-        ],
-        "read": [
           "EP010"
         ],
-        "update": [
+        "create": [
           "EP011"
         ],
-        "delete": [
+        "read": [
           "EP012"
+        ],
+        "update": [
+          "EP013"
+        ],
+        "delete": [
+          "EP014"
         ]
       },
       "suggested_order": [
-        "EP009",
-        "EP010",
-        "EP008",
         "EP011",
-        "EP012"
+        "EP012",
+        "EP010",
+        "EP013",
+        "EP014"
       ]
     },
     {
@@ -1766,11 +1730,11 @@
       "id_field": null,
       "operations": {
         "create": [
-          "EP098"
+          "EP103"
         ]
       },
       "suggested_order": [
-        "EP098"
+        "EP103"
       ]
     },
     {
@@ -1778,27 +1742,27 @@
       "id_field": "data.id",
       "operations": {
         "list": [
-          "EP013"
-        ],
-        "create": [
-          "EP014"
-        ],
-        "read": [
           "EP015"
         ],
-        "update": [
+        "create": [
           "EP016"
         ],
-        "delete": [
+        "read": [
           "EP017"
+        ],
+        "update": [
+          "EP018"
+        ],
+        "delete": [
+          "EP019"
         ]
       },
       "suggested_order": [
-        "EP014",
-        "EP015",
-        "EP013",
         "EP016",
-        "EP017"
+        "EP017",
+        "EP015",
+        "EP018",
+        "EP019"
       ]
     },
     {
@@ -1806,61 +1770,33 @@
       "id_field": null,
       "operations": {
         "list": [
-          "EP018"
+          "EP020",
+          "EP134"
         ],
         "create": [
-          "EP019"
+          "EP021"
         ],
         "read": [
-          "EP020",
-          "EP100",
-          "EP101",
-          "EP103",
-          "EP141",
-          "EP147",
-          "EP149"
-        ],
-        "update": [
-          "EP021",
-          "EP102",
-          "EP104",
-          "EP105"
-        ],
-        "delete": [
           "EP022"
         ],
+        "update": [
+          "EP023"
+        ],
+        "delete": [
+          "EP024"
+        ],
         "action": [
-          "EP127",
-          "EP140",
-          "EP142",
-          "EP143",
-          "EP144",
-          "EP146",
-          "EP148"
+          "EP132"
         ]
       },
       "suggested_order": [
-        "EP019",
-        "EP020",
-        "EP100",
-        "EP101",
-        "EP103",
-        "EP141",
-        "EP147",
-        "EP149",
-        "EP018",
         "EP021",
-        "EP102",
-        "EP104",
-        "EP105",
-        "EP127",
-        "EP140",
-        "EP142",
-        "EP143",
-        "EP144",
-        "EP146",
-        "EP148",
-        "EP022"
+        "EP022",
+        "EP020",
+        "EP134",
+        "EP023",
+        "EP132",
+        "EP024"
       ]
     },
     {
@@ -1868,11 +1804,43 @@
       "id_field": null,
       "operations": {
         "action": [
-          "EP099"
+          "EP104"
         ]
       },
       "suggested_order": [
-        "EP099"
+        "EP104"
+      ]
+    },
+    {
+      "resource": "CodeFix",
+      "id_field": null,
+      "operations": {
+        "action": [
+          "EP152"
+        ],
+        "read": [
+          "EP153"
+        ]
+      },
+      "suggested_order": [
+        "EP153",
+        "EP152"
+      ]
+    },
+    {
+      "resource": "CodeSnippet",
+      "id_field": null,
+      "operations": {
+        "action": [
+          "EP154"
+        ],
+        "read": [
+          "EP155"
+        ]
+      },
+      "suggested_order": [
+        "EP155",
+        "EP154"
       ]
     },
     {
@@ -1880,27 +1848,27 @@
       "id_field": "data.id",
       "operations": {
         "list": [
-          "EP023"
-        ],
-        "create": [
-          "EP024"
-        ],
-        "read": [
           "EP025"
         ],
-        "update": [
+        "create": [
           "EP026"
         ],
-        "delete": [
+        "read": [
           "EP027"
+        ],
+        "update": [
+          "EP028"
+        ],
+        "delete": [
+          "EP029"
         ]
       },
       "suggested_order": [
-        "EP024",
-        "EP025",
-        "EP023",
         "EP026",
-        "EP027"
+        "EP027",
+        "EP025",
+        "EP028",
+        "EP029"
       ]
     },
     {
@@ -1908,15 +1876,27 @@
       "id_field": null,
       "operations": {
         "list": [
-          "EP028"
+          "EP030"
         ],
         "read": [
-          "EP029"
+          "EP031"
         ]
       },
       "suggested_order": [
-        "EP029",
-        "EP028"
+        "EP031",
+        "EP030"
+      ]
+    },
+    {
+      "resource": "Docs",
+      "id_field": null,
+      "operations": {
+        "utility": [
+          "EP004"
+        ]
+      },
+      "suggested_order": [
+        "EP004"
       ]
     },
     {
@@ -1924,45 +1904,63 @@
       "id_field": "data.id",
       "operations": {
         "list": [
-          "EP030"
-        ],
-        "create": [
-          "EP031"
-        ],
-        "read": [
           "EP032"
         ],
-        "update": [
+        "create": [
           "EP033"
         ],
-        "delete": [
+        "read": [
           "EP034"
+        ],
+        "update": [
+          "EP035"
+        ],
+        "delete": [
+          "EP036"
         ]
       },
       "suggested_order": [
-        "EP031",
-        "EP032",
-        "EP030",
         "EP033",
-        "EP034"
+        "EP034",
+        "EP032",
+        "EP035",
+        "EP036"
       ]
     },
     {
       "resource": "File",
       "id_field": null,
       "operations": {
-        "read": [
-          "EP078",
+        "list": [
+          "EP001",
           "EP080",
+          "EP083",
+          "EP086",
+          "EP157"
+        ],
+        "read": [
+          "EP003",
           "EP081",
-          "EP151"
+          "EP084",
+          "EP085",
+          "EP150",
+          "EP151",
+          "EP158"
         ]
       },
       "suggested_order": [
-        "EP078",
-        "EP080",
+        "EP003",
         "EP081",
-        "EP151"
+        "EP084",
+        "EP085",
+        "EP150",
+        "EP151",
+        "EP158",
+        "EP001",
+        "EP080",
+        "EP083",
+        "EP086",
+        "EP157"
       ]
     },
     {
@@ -1970,27 +1968,27 @@
       "id_field": null,
       "operations": {
         "list": [
-          "EP035"
-        ],
-        "create": [
-          "EP036"
-        ],
-        "read": [
           "EP037"
         ],
-        "update": [
+        "create": [
           "EP038"
         ],
-        "delete": [
+        "read": [
           "EP039"
+        ],
+        "update": [
+          "EP040"
+        ],
+        "delete": [
+          "EP041"
         ]
       },
       "suggested_order": [
-        "EP036",
-        "EP037",
-        "EP035",
         "EP038",
-        "EP039"
+        "EP039",
+        "EP037",
+        "EP040",
+        "EP041"
       ]
     },
     {
@@ -1998,11 +1996,11 @@
       "id_field": null,
       "operations": {
         "create": [
-          "EP109"
+          "EP114"
         ]
       },
       "suggested_order": [
-        "EP109"
+        "EP114"
       ]
     },
     {
@@ -2010,11 +2008,31 @@
       "id_field": null,
       "operations": {
         "list": [
-          "EP110"
+          "EP115"
         ]
       },
       "suggested_order": [
-        "EP110"
+        "EP115"
+      ]
+    },
+    {
+      "resource": "Media",
+      "id_field": null,
+      "operations": {
+        "read": [
+          "EP092",
+          "EP159",
+          "EP160",
+          "EP161",
+          "EP162"
+        ]
+      },
+      "suggested_order": [
+        "EP092",
+        "EP159",
+        "EP160",
+        "EP161",
+        "EP162"
       ]
     },
     {
@@ -2022,15 +2040,15 @@
       "id_field": null,
       "operations": {
         "list": [
-          "EP111"
+          "EP116"
         ],
         "create": [
-          "EP112"
+          "EP117"
         ]
       },
       "suggested_order": [
-        "EP112",
-        "EP111"
+        "EP117",
+        "EP116"
       ]
     },
     {
@@ -2038,6 +2056,326 @@
       "id_field": null,
       "operations": {
         "utility": [
+          "EP087"
+        ]
+      },
+      "suggested_order": [
+        "EP087"
+      ]
+    },
+    {
+      "resource": "Notification",
+      "id_field": null,
+      "operations": {
+        "utility": [
+          "EP156"
+        ]
+      },
+      "suggested_order": [
+        "EP156"
+      ]
+    },
+    {
+      "resource": "Order",
+      "id_field": "orderConfirmation",
+      "operations": {
+        "create": [
+          "EP077",
+          "EP101"
+        ],
+        "list": [
+          "EP118",
+          "EP119"
+        ],
+        "update": [
+          "EP120"
+        ],
+        "read": [
+          "EP135"
+        ]
+      },
+      "suggested_order": [
+        "EP077",
+        "EP101",
+        "EP135",
+        "EP118",
+        "EP119",
+        "EP120"
+      ]
+    },
+    {
+      "resource": "Passkey",
+      "id_field": null,
+      "operations": {
+        "utility": [
+          "EP002"
+        ],
+        "list": [
+          "EP121"
+        ],
+        "delete": [
+          "EP122"
+        ],
+        "auth": [
+          "EP123",
+          "EP124"
+        ],
+        "action": [
+          "EP125"
+        ],
+        "create": [
+          "EP126"
+        ]
+      },
+      "suggested_order": [
+        "EP123",
+        "EP124",
+        "EP126",
+        "EP121",
+        "EP125",
+        "EP002",
+        "EP122"
+      ]
+    },
+    {
+      "resource": "PrivacyRequest",
+      "id_field": null,
+      "operations": {
+        "list": [
+          "EP042"
+        ],
+        "create": [
+          "EP043",
+          "EP079"
+        ],
+        "read": [
+          "EP044",
+          "EP078"
+        ],
+        "update": [
+          "EP045"
+        ],
+        "delete": [
+          "EP046"
+        ]
+      },
+      "suggested_order": [
+        "EP043",
+        "EP079",
+        "EP044",
+        "EP078",
+        "EP042",
+        "EP045",
+        "EP046"
+      ]
+    },
+    {
+      "resource": "Product",
+      "id_field": "data.id",
+      "operations": {
+        "list": [
+          "EP047",
+          "EP129"
+        ],
+        "create": [
+          "EP048"
+        ],
+        "read": [
+          "EP049"
+        ],
+        "update": [
+          "EP050"
+        ],
+        "delete": [
+          "EP051"
+        ]
+      },
+      "suggested_order": [
+        "EP048",
+        "EP049",
+        "EP047",
+        "EP129",
+        "EP050",
+        "EP051"
+      ]
+    },
+    {
+      "resource": "Progress",
+      "id_field": null,
+      "operations": {
+        "read": [
+          "EP105",
+          "EP106",
+          "EP108"
+        ],
+        "update": [
+          "EP107",
+          "EP109",
+          "EP110"
+        ]
+      },
+      "suggested_order": [
+        "EP105",
+        "EP106",
+        "EP108",
+        "EP107",
+        "EP109",
+        "EP110"
+      ]
+    },
+    {
+      "resource": "Quantity",
+      "id_field": null,
+      "operations": {
+        "list": [
+          "EP052"
+        ],
+        "create": [
+          "EP053"
+        ],
+        "read": [
+          "EP054"
+        ],
+        "update": [
+          "EP055"
+        ],
+        "delete": [
+          "EP056"
+        ]
+      },
+      "suggested_order": [
+        "EP053",
+        "EP054",
+        "EP052",
+        "EP055",
+        "EP056"
+      ]
+    },
+    {
+      "resource": "Recycle",
+      "id_field": "data.id",
+      "operations": {
+        "list": [
+          "EP057"
+        ],
+        "create": [
+          "EP058"
+        ],
+        "read": [
+          "EP059"
+        ],
+        "update": [
+          "EP060"
+        ],
+        "delete": [
+          "EP061"
+        ]
+      },
+      "suggested_order": [
+        "EP058",
+        "EP059",
+        "EP057",
+        "EP060",
+        "EP061"
+      ]
+    },
+    {
+      "resource": "Redirect",
+      "id_field": null,
+      "operations": {
+        "utility": [
+          "EP093"
+        ]
+      },
+      "suggested_order": [
+        "EP093"
+      ]
+    },
+    {
+      "resource": "Review",
+      "id_field": null,
+      "operations": {
+        "update": [
+          "EP127",
+          "EP128"
+        ],
+        "list": [
+          "EP130"
+        ],
+        "create": [
+          "EP131"
+        ]
+      },
+      "suggested_order": [
+        "EP131",
+        "EP130",
+        "EP127",
+        "EP128"
+      ]
+    },
+    {
+      "resource": "SecurityAnswer",
+      "id_field": null,
+      "operations": {
+        "list": [
+          "EP062"
+        ],
+        "create": [
+          "EP063"
+        ],
+        "read": [
+          "EP064"
+        ],
+        "update": [
+          "EP065"
+        ],
+        "delete": [
+          "EP066"
+        ]
+      },
+      "suggested_order": [
+        "EP063",
+        "EP064",
+        "EP062",
+        "EP065",
+        "EP066"
+      ]
+    },
+    {
+      "resource": "SecurityQuestion",
+      "id_field": null,
+      "operations": {
+        "list": [
+          "EP067"
+        ],
+        "create": [
+          "EP068"
+        ],
+        "read": [
+          "EP069",
+          "EP141"
+        ],
+        "update": [
+          "EP070"
+        ],
+        "delete": [
+          "EP071"
+        ]
+      },
+      "suggested_order": [
+        "EP068",
+        "EP069",
+        "EP141",
+        "EP067",
+        "EP070",
+        "EP071"
+      ]
+    },
+    {
+      "resource": "Upload",
+      "id_field": null,
+      "operations": {
+        "create": [
           "EP082"
         ]
       },
@@ -2046,413 +2384,69 @@
       ]
     },
     {
-      "resource": "Notification",
-      "id_field": null,
-      "operations": {
-        "utility": [
-          "EP150"
-        ]
-      },
-      "suggested_order": [
-        "EP150"
-      ]
-    },
-    {
-      "resource": "Order",
-      "id_field": null,
-      "operations": {
-        "create": [
-          "EP075"
-        ],
-        "action": [
-          "EP096"
-        ],
-        "list": [
-          "EP113",
-          "EP114"
-        ],
-        "update": [
-          "EP115"
-        ],
-        "read": [
-          "EP130"
-        ]
-      },
-      "suggested_order": [
-        "EP075",
-        "EP130",
-        "EP113",
-        "EP114",
-        "EP115",
-        "EP096"
-      ]
-    },
-    {
-      "resource": "Passkey",
-      "id_field": null,
-      "operations": {
-        "utility": [
-          "EP001"
-        ],
-        "list": [
-          "EP116"
-        ],
-        "delete": [
-          "EP117"
-        ],
-        "auth": [
-          "EP118"
-        ],
-        "action": [
-          "EP120"
-        ],
-        "create": [
-          "EP121"
-        ]
-      },
-      "suggested_order": [
-        "EP118",
-        "EP121",
-        "EP116",
-        "EP120",
-        "EP001",
-        "EP117"
-      ]
-    },
-    {
-      "resource": "PrivacyRequest",
-      "id_field": null,
-      "operations": {
-        "list": [
-          "EP040"
-        ],
-        "create": [
-          "EP041",
-          "EP077"
-        ],
-        "read": [
-          "EP042",
-          "EP076"
-        ],
-        "update": [
-          "EP043"
-        ],
-        "delete": [
-          "EP044"
-        ]
-      },
-      "suggested_order": [
-        "EP041",
-        "EP077",
-        "EP042",
-        "EP076",
-        "EP040",
-        "EP043",
-        "EP044"
-      ]
-    },
-    {
-      "resource": "Product",
-      "id_field": "data.id",
-      "operations": {
-        "list": [
-          "EP045",
-          "EP124"
-        ],
-        "create": [
-          "EP046"
-        ],
-        "read": [
-          "EP047"
-        ],
-        "update": [
-          "EP048"
-        ],
-        "delete": [
-          "EP049"
-        ]
-      },
-      "suggested_order": [
-        "EP046",
-        "EP047",
-        "EP045",
-        "EP124",
-        "EP048",
-        "EP049"
-      ]
-    },
-    {
-      "resource": "Quantity",
-      "id_field": null,
-      "operations": {
-        "list": [
-          "EP050"
-        ],
-        "create": [
-          "EP051"
-        ],
-        "read": [
-          "EP052"
-        ],
-        "update": [
-          "EP053"
-        ],
-        "delete": [
-          "EP054"
-        ]
-      },
-      "suggested_order": [
-        "EP051",
-        "EP052",
-        "EP050",
-        "EP053",
-        "EP054"
-      ]
-    },
-    {
-      "resource": "Recycle",
-      "id_field": "data.id",
-      "operations": {
-        "list": [
-          "EP055"
-        ],
-        "create": [
-          "EP056"
-        ],
-        "read": [
-          "EP057"
-        ],
-        "update": [
-          "EP058"
-        ],
-        "delete": [
-          "EP059"
-        ]
-      },
-      "suggested_order": [
-        "EP056",
-        "EP057",
-        "EP055",
-        "EP058",
-        "EP059"
-      ]
-    },
-    {
-      "resource": "Redirect",
-      "id_field": null,
-      "operations": {
-        "utility": [
-          "EP088"
-        ]
-      },
-      "suggested_order": [
-        "EP088"
-      ]
-    },
-    {
-      "resource": "Review",
-      "id_field": null,
-      "operations": {
-        "update": [
-          "EP122",
-          "EP123"
-        ],
-        "list": [
-          "EP125"
-        ],
-        "create": [
-          "EP126"
-        ]
-      },
-      "suggested_order": [
-        "EP126",
-        "EP125",
-        "EP122",
-        "EP123"
-      ]
-    },
-    {
-      "resource": "SecurityAnswer",
-      "id_field": null,
-      "operations": {
-        "list": [
-          "EP060"
-        ],
-        "create": [
-          "EP061"
-        ],
-        "read": [
-          "EP062"
-        ],
-        "update": [
-          "EP063"
-        ],
-        "delete": [
-          "EP064"
-        ]
-      },
-      "suggested_order": [
-        "EP061",
-        "EP062",
-        "EP060",
-        "EP063",
-        "EP064"
-      ]
-    },
-    {
-      "resource": "SecurityPolicy",
-      "id_field": null,
-      "operations": {
-        "utility": [
-          "EP002",
-          "EP145"
-        ]
-      },
-      "suggested_order": [
-        "EP002",
-        "EP145"
-      ]
-    },
-    {
-      "resource": "SecurityQuestion",
-      "id_field": null,
-      "operations": {
-        "list": [
-          "EP065"
-        ],
-        "create": [
-          "EP066"
-        ],
-        "read": [
-          "EP067",
-          "EP136"
-        ],
-        "update": [
-          "EP068"
-        ],
-        "delete": [
-          "EP069"
-        ]
-      },
-      "suggested_order": [
-        "EP066",
-        "EP067",
-        "EP136",
-        "EP065",
-        "EP068",
-        "EP069"
-      ]
-    },
-    {
-      "resource": "StaticFile",
-      "id_field": null,
-      "operations": {
-        "utility": [
-          "EP087",
-          "EP152",
-          "EP153",
-          "EP154",
-          "EP155"
-        ]
-      },
-      "suggested_order": [
-        "EP087",
-        "EP152",
-        "EP153",
-        "EP154",
-        "EP155"
-      ]
-    },
-    {
-      "resource": "Tag",
-      "id_field": null,
-      "operations": {
-        "list": [
-          "EP129"
-        ]
-      },
-      "suggested_order": [
-        "EP129"
-      ]
-    },
-    {
-      "resource": "Upload",
-      "id_field": null,
-      "operations": {
-        "action": [
-          "EP079"
-        ]
-      },
-      "suggested_order": [
-        "EP079"
-      ]
-    },
-    {
       "resource": "User",
       "id_field": "data.id",
       "operations": {
         "list": [
-          "EP070",
-          "EP131"
+          "EP072",
+          "EP136"
         ],
         "create": [
-          "EP071"
+          "EP073"
         ],
         "read": [
-          "EP072",
-          "EP083",
-          "EP091",
-          "EP107",
-          "EP137"
+          "EP074",
+          "EP088",
+          "EP096",
+          "EP112",
+          "EP142"
         ],
         "update": [
-          "EP073",
-          "EP084",
-          "EP085",
-          "EP086",
-          "EP128"
-        ],
-        "delete": [
-          "EP074"
-        ],
-        "action": [
+          "EP075",
           "EP089",
           "EP090",
-          "EP108",
-          "EP132",
+          "EP091",
           "EP133",
-          "EP135"
+          "EP137"
+        ],
+        "delete": [
+          "EP076"
+        ],
+        "action": [
+          "EP094",
+          "EP095",
+          "EP113",
+          "EP138",
+          "EP140"
         ],
         "auth": [
-          "EP092",
-          "EP119",
-          "EP134"
+          "EP097",
+          "EP139"
         ]
       },
       "suggested_order": [
-        "EP092",
-        "EP119",
-        "EP134",
-        "EP071",
-        "EP072",
-        "EP083",
-        "EP091",
-        "EP107",
-        "EP137",
-        "EP070",
-        "EP131",
+        "EP097",
+        "EP139",
         "EP073",
-        "EP084",
-        "EP085",
-        "EP086",
-        "EP128",
+        "EP074",
+        "EP088",
+        "EP096",
+        "EP112",
+        "EP142",
+        "EP072",
+        "EP136",
+        "EP075",
         "EP089",
         "EP090",
-        "EP108",
-        "EP132",
+        "EP091",
         "EP133",
-        "EP135",
-        "EP074"
+        "EP137",
+        "EP094",
+        "EP095",
+        "EP113",
+        "EP138",
+        "EP140",
+        "EP076"
       ]
     },
     {
@@ -2460,175 +2454,220 @@
       "id_field": null,
       "operations": {
         "read": [
-          "EP138"
+          "EP143"
         ],
         "update": [
-          "EP139"
+          "EP144"
         ]
       },
       "suggested_order": [
-        "EP138",
-        "EP139"
-      ]
-    }
-  ],
-  "test_data_requirements": [
-    {
-      "name": "accounting_user_credentials",
-      "description": "credentials of an existing user with role accounting",
-      "source": "external",
-      "sensitive": true,
-      "used_by": [
-        "EP052",
-        "EP053",
-        "EP114",
-        "EP115"
-      ]
-    },
-    {
-      "name": "card_details",
-      "description": "card number, expiry month and year within the model constraints",
-      "source": "synthetic",
-      "sensitive": true,
-      "used_by": [
-        "EP014"
-      ]
-    },
-    {
-      "name": "coupon_code",
-      "description": "a valid discount coupon code",
-      "source": "external",
-      "sensitive": false,
-      "used_by": [
-        "EP097"
-      ]
-    },
-    {
-      "name": "image_captcha_solution",
-      "description": "solution of the current image captcha",
-      "source": "external",
-      "sensitive": false,
-      "used_by": [
-        "EP133"
-      ]
-    },
-    {
-      "name": "image_file",
-      "description": "image file under 200000 bytes",
-      "source": "synthetic",
-      "sensitive": false,
-      "used_by": [
-        "EP085",
-        "EP112"
-      ]
-    },
-    {
-      "name": "image_url",
-      "description": "reachable image URL",
-      "source": "external",
-      "sensitive": false,
-      "used_by": [
-        "EP086"
-      ]
-    },
-    {
-      "name": "new_user_email",
-      "description": "unregistered email address for the new account",
-      "source": "synthetic",
-      "sensitive": false,
-      "used_by": [
-        "EP071"
-      ]
-    },
-    {
-      "name": "new_user_password",
-      "description": "password for the new account (password and passwordRepeat must match)",
-      "source": "synthetic",
-      "sensitive": true,
-      "used_by": [
-        "EP071"
-      ]
-    },
-    {
-      "name": "registered_user_email",
-      "description": "email of an existing user that has a security answer",
-      "source": "external",
-      "sensitive": false,
-      "used_by": [
-        "EP136"
-      ]
-    },
-    {
-      "name": "security_answer",
-      "description": "security answer of an existing user",
-      "source": "external",
-      "sensitive": true,
-      "used_by": [
-        "EP135"
-      ]
-    },
-    {
-      "name": "totp_code",
-      "description": "valid TOTP code computed from the returned secret",
-      "source": "external",
-      "sensitive": true,
-      "used_by": [
-        "EP090"
-      ]
-    },
-    {
-      "name": "totp_secret_or_code",
-      "description": "TOTP code for a user with 2FA enabled",
-      "source": "external",
-      "sensitive": true,
-      "used_by": [
-        "EP092"
-      ]
-    },
-    {
-      "name": "upload_file",
-      "description": "zip, xml, yaml or pdf file under 200000 bytes",
-      "source": "synthetic",
-      "sensitive": false,
-      "used_by": [
-        "EP079"
-      ]
-    },
-    {
-      "name": "user_credentials",
-      "description": "email and password of an existing user (register one with POST /api/Users or supply an existing account)",
-      "source": "external",
-      "sensitive": true,
-      "used_by": [
-        "EP134"
-      ]
-    },
-    {
-      "name": "wallet_address",
-      "description": "an Ethereum wallet address",
-      "source": "external",
-      "sensitive": false,
-      "used_by": [
         "EP143",
         "EP144"
       ]
     },
     {
-      "name": "webauthn_assertion",
-      "description": "valid WebAuthn assertion from a registered passkey",
+      "resource": "Web3",
+      "id_field": null,
+      "operations": {
+        "action": [
+          "EP145",
+          "EP147",
+          "EP148",
+          "EP149"
+        ],
+        "read": [
+          "EP146"
+        ]
+      },
+      "suggested_order": [
+        "EP146",
+        "EP145",
+        "EP147",
+        "EP148",
+        "EP149"
+      ]
+    }
+  ],
+  "test_data_requirements": [
+    {
+      "name": "accounting_credentials",
+      "description": "email/password of an existing user with role accounting",
       "source": "external",
       "sensitive": true,
       "used_by": [
-        "EP119"
+        "EP054",
+        "EP055",
+        "EP119",
+        "EP120"
+      ]
+    },
+    {
+      "name": "challenge_key",
+      "description": "key of a challenge that has code fixes",
+      "source": "external",
+      "sensitive": false,
+      "used_by": [
+        "EP152",
+        "EP153",
+        "EP154",
+        "EP155"
+      ]
+    },
+    {
+      "name": "existing_user_email",
+      "description": "email of an existing user that has a security answer",
+      "source": "external",
+      "sensitive": false,
+      "used_by": [
+        "EP140",
+        "EP141"
+      ]
+    },
+    {
+      "name": "image_file",
+      "description": "a small image file",
+      "source": "synthetic",
+      "sensitive": false,
+      "used_by": [
+        "EP090",
+        "EP117"
+      ]
+    },
+    {
+      "name": "image_url",
+      "description": "URL of a reachable image",
+      "source": "external",
+      "sensitive": false,
+      "used_by": [
+        "EP091"
+      ]
+    },
+    {
+      "name": "new_password",
+      "description": "replacement password",
+      "source": "synthetic",
+      "sensitive": true,
+      "used_by": [
+        "EP137"
+      ]
+    },
+    {
+      "name": "new_user_password",
+      "description": "password for the new account",
+      "source": "synthetic",
+      "sensitive": true,
+      "used_by": [
+        "EP073"
+      ]
+    },
+    {
+      "name": "product_payload",
+      "description": "name, description, price, deluxePrice, image for a new product",
+      "source": "synthetic",
+      "sensitive": false,
+      "used_by": [
+        "EP048"
+      ]
+    },
+    {
+      "name": "security_answer",
+      "description": "known answer to a test user's security question",
+      "source": "external",
+      "sensitive": true,
+      "used_by": [
+        "EP140"
+      ]
+    },
+    {
+      "name": "security_answer_text",
+      "description": "free-text answer to the chosen question",
+      "source": "synthetic",
+      "sensitive": true,
+      "used_by": [
+        "EP063"
+      ]
+    },
+    {
+      "name": "totp_secret_or_code",
+      "description": "TOTP secret of a user with 2FA enabled, to compute a valid code",
+      "source": "external",
+      "sensitive": true,
+      "used_by": [
+        "EP097"
+      ]
+    },
+    {
+      "name": "unregistered_email",
+      "description": "an email address not yet registered",
+      "source": "synthetic",
+      "sensitive": false,
+      "used_by": [
+        "EP073"
+      ]
+    },
+    {
+      "name": "upload_file",
+      "description": "small pdf or zip file",
+      "source": "synthetic",
+      "sensitive": false,
+      "used_by": [
+        "EP082"
+      ]
+    },
+    {
+      "name": "user_credentials",
+      "description": "email and password of an existing customer account",
+      "source": "external",
+      "sensitive": true,
+      "used_by": [
+        "EP139"
+      ]
+    },
+    {
+      "name": "user_password",
+      "description": "password of the logged-in test user",
+      "source": "external",
+      "sensitive": true,
+      "used_by": [
+        "EP094",
+        "EP095"
+      ]
+    },
+    {
+      "name": "valid_coupon_code",
+      "description": "a currently valid coupon code (obtained out of band)",
+      "source": "external",
+      "sensitive": false,
+      "used_by": [
+        "EP102"
+      ]
+    },
+    {
+      "name": "wallet_address",
+      "description": "Ethereum wallet address",
+      "source": "external",
+      "sensitive": false,
+      "used_by": [
+        "EP148",
+        "EP149"
+      ]
+    },
+    {
+      "name": "webauthn_assertion",
+      "description": "authenticator-generated assertion for the login options",
+      "source": "external",
+      "sensitive": true,
+      "used_by": [
+        "EP124"
       ]
     },
     {
       "name": "webauthn_attestation",
-      "description": "valid WebAuthn attestation response from an authenticator",
+      "description": "authenticator-generated registration response for the options",
       "source": "external",
       "sensitive": true,
       "used_by": [
-        "EP121"
+        "EP126"
       ]
     }
   ]

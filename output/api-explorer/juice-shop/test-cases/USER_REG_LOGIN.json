@@ -1,0 +1,228 @@
+{
+  "test_case_id": "USER_REG_LOGIN",
+  "title": "User Registration, Security Answer Setup and Login",
+  "match": "MATCHED",
+  "checks": {
+    "passed": 27,
+    "failed": 0,
+    "issues": []
+  },
+  "steps": [
+    {
+      "step": 1,
+      "title": "list security questions",
+      "match": "MATCHED",
+      "endpoint": {
+        "method": "GET",
+        "path": "/api/SecurityQuestions",
+        "summary": null,
+        "tags": [
+          "SecurityQuestions"
+        ],
+        "authentication": "None",
+        "parameters": [],
+        "request_body": null,
+        "response_body": {
+          "model": "SecurityQuestion",
+          "is_array": true,
+          "fields": {
+            "status": "string",
+            "data": "SecurityQuestion[] (id: integer, question: string)"
+          }
+        },
+        "status_codes": [
+          200
+        ]
+      },
+      "checks": {
+        "passed": 5,
+        "failed": 0,
+        "issues": [
+          "Response is wrapped as {status, data[]}; read question ids from data[].id."
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "title": "register user",
+      "match": "MATCHED",
+      "endpoint": {
+        "method": "POST",
+        "path": "/api/Users",
+        "summary": null,
+        "tags": [
+          "Users"
+        ],
+        "authentication": "None",
+        "parameters": [],
+        "request_body": {
+          "model": null,
+          "content_type": "application/json",
+          "fields": {
+            "email": "string, required, unique, trimmed",
+            "password": "string, required",
+            "passwordRepeat": "string",
+            "role": "string, optional",
+            "username": "string, optional"
+          }
+        },
+        "response_body": {
+          "model": "User",
+          "is_array": false,
+          "fields": {
+            "status": "string",
+            "data": "User (id, username, email, role, lastLoginIp, profileImage, isActive)"
+          }
+        },
+        "status_codes": [
+          201,
+          400
+        ]
+      },
+      "checks": {
+        "passed": 6,
+        "failed": 0,
+        "issues": [
+          "Password is write-only and excluded from responses per the contract (inferred, not run).",
+          "Pre-handler also reads passwordRepeat, which is not a model attribute; it must be sent."
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "title": "create security answer",
+      "match": "MATCHED",
+      "endpoint": {
+        "method": "POST",
+        "path": "/api/SecurityAnswers",
+        "summary": "Create Security Answer",
+        "tags": [
+          "SecurityAnswers"
+        ],
+        "authentication": "None",
+        "parameters": [],
+        "request_body": {
+          "model": "SecurityAnswer",
+          "content_type": "application/json",
+          "fields": {
+            "UserId": "integer, unique",
+            "SecurityQuestionId": "integer",
+            "answer": "string"
+          }
+        },
+        "response_body": {
+          "model": "SecurityAnswer",
+          "is_array": false,
+          "fields": {
+            "status": "string",
+            "data": "SecurityAnswer (id, UserId, SecurityQuestionId, answer)"
+          }
+        },
+        "status_codes": [
+          201
+        ]
+      },
+      "checks": {
+        "passed": 6,
+        "failed": 0,
+        "issues": [
+          "UserId is unique, so a second answer for the same user will fail; this matches the one-answer-per-user constraint.",
+          "Contract lists no error codes for this endpoint."
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "title": "login",
+      "match": "MATCHED",
+      "endpoint": {
+        "method": "POST",
+        "path": "/rest/user/login",
+        "summary": null,
+        "tags": [
+          "Authentication"
+        ],
+        "authentication": "None",
+        "parameters": [],
+        "request_body": {
+          "model": null,
+          "content_type": "application/json",
+          "fields": {
+            "email": "string",
+            "password": "string"
+          }
+        },
+        "response_body": {
+          "model": null,
+          "is_array": false,
+          "fields": {
+            "authentication": "object {token: JWT string, bid: basket id integer, umail: email}"
+          }
+        },
+        "status_codes": [
+          200,
+          401
+        ]
+      },
+      "checks": {
+        "passed": 5,
+        "failed": 0,
+        "issues": [
+          "401 is returned for wrong credentials or when 2FA is enabled (not the case for a new user)."
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "title": "whoami with token cookie",
+      "match": "MATCHED",
+      "endpoint": {
+        "method": "GET",
+        "path": "/rest/user/whoami",
+        "summary": null,
+        "tags": [
+          "Users"
+        ],
+        "authentication": "Optional JWTCookie: cookie 'token' = JWT from POST /rest/user/login (authentication.token); without it an empty user object is returned",
+        "parameters": [
+          {
+            "name": "token",
+            "location": "cookie",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "fields",
+            "location": "query",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "callback",
+            "location": "query",
+            "type": "string",
+            "required": false
+          }
+        ],
+        "request_body": null,
+        "response_body": {
+          "model": null,
+          "is_array": false,
+          "fields": {
+            "user": "object {id, email, lastLoginIp, profileImage}"
+          }
+        },
+        "status_codes": [
+          200
+        ]
+      },
+      "checks": {
+        "passed": 5,
+        "failed": 0,
+        "issues": [
+          "Auth is optional: a missing or invalid cookie still returns 200 with an empty user, so check user.email is present."
+        ]
+      }
+    }
+  ]
+}
